@@ -1,7 +1,25 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
 import { slugify as transliterate } from "transliteration";
-import { TechStack, MetricRow, CalloutBox, ImageGrid } from "./mdx/index";
+import {
+  TechStack,
+  MetricRow,
+  CalloutBox,
+  ImageGrid,
+  Callout,
+  Steps,
+  Step,
+  Compare,
+  ComparePanel,
+  Checklist,
+  StatGrid,
+  Stat,
+  Terminal,
+  FileTree,
+  Figure,
+  Timeline,
+  TimelineItem,
+} from "./mdx/index";
 
 import {
   Heading,
@@ -170,6 +188,19 @@ const components = {
   MetricRow,
   CalloutBox,
   ImageGrid,
+  Callout,
+  Steps,
+  Step,
+  Compare,
+  ComparePanel,
+  Checklist,
+  StatGrid,
+  Stat,
+  Terminal,
+  FileTree,
+  Figure,
+  Timeline,
+  TimelineItem,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 // 1. TechStack — 기술 스택 뱃지 모음
 export function TechStack({ items }: { items: string[] }) {
   const COLORS: Record<string, { bg: string; text: string }> = {
@@ -108,3 +110,308 @@ export function ImageGrid({ images }: { images: { src: string; caption?: string 
     </div>
   );
 }
+
+
+// Compatibility blocks used by generated technical articles.
+// Keep these server-renderable and dependency-free for React Server Components.
+type CalloutKind = "info" | "tip" | "warning" | "success" | "important";
+
+export function Callout({
+  type = "info",
+  title,
+  children,
+}: {
+  type?: CalloutKind;
+  title?: string;
+  children: ReactNode;
+}) {
+  const accents: Record<CalloutKind, string> = {
+    info: "var(--brand-solid-strong)",
+    tip: "var(--brand-solid-strong)",
+    warning: "#B7791F",
+    success: "#23845D",
+    important: "#B7791F",
+  };
+  return (
+    <aside
+      role="note"
+      style={{
+        margin: "16px 0",
+        padding: "14px 16px",
+        borderRadius: "0 10px 10px 0",
+        borderLeft: "4px solid " + accents[type],
+        background: "var(--neutral-alpha-weak)",
+        lineHeight: 1.75,
+      }}
+    >
+      {title && <div style={{ fontWeight: 650, marginBottom: 6 }}>{title}</div>}
+      <div>{children}</div>
+    </aside>
+  );
+}
+
+export function Steps({ children }: { children: ReactNode }) {
+  return (
+    <ol
+      style={{
+        margin: "16px 0",
+        paddingLeft: 24,
+        display: "grid",
+        gap: 14,
+      }}
+    >
+      {children}
+    </ol>
+  );
+}
+
+export function Step({
+  title,
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <li style={{ paddingLeft: 4, lineHeight: 1.75 }}>
+      {title && <strong style={{ display: "block", marginBottom: 4 }}>{title}</strong>}
+      <div>{children}</div>
+    </li>
+  );
+}
+
+export function Compare({ children }: { children: ReactNode }) {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+        gap: 12,
+        margin: "18px 0",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function ComparePanel({
+  title,
+  tone = "neutral",
+  children,
+}: {
+  title?: string;
+  tone?: "good" | "bad" | "info" | "neutral";
+  children: ReactNode;
+}) {
+  const accents = {
+    good: "#23845D",
+    bad: "#B7791F",
+    info: "var(--brand-solid-strong)",
+    neutral: "var(--neutral-border-strong)",
+  };
+  return (
+    <section
+      style={{
+        padding: 14,
+        borderRadius: 10,
+        border: "1px solid var(--neutral-border-medium)",
+        borderTop: "3px solid " + accents[tone],
+        background: "var(--neutral-alpha-weak)",
+        lineHeight: 1.7,
+        minWidth: 0,
+      }}
+    >
+      {title && <h4 style={{ margin: "0 0 8px", fontSize: 14 }}>{title}</h4>}
+      <div>{children}</div>
+    </section>
+  );
+}
+
+export function Checklist({ children }: { children: ReactNode }) {
+  return (
+    <div
+      style={{
+        margin: "16px 0",
+        padding: "12px 16px",
+        borderRadius: 10,
+        background: "var(--neutral-alpha-weak)",
+        lineHeight: 1.8,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function StatGrid({ children }: { children: ReactNode }) {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
+        gap: 12,
+        margin: "16px 0",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function Stat({
+  value,
+  label,
+  detail,
+}: {
+  value: ReactNode;
+  label: ReactNode;
+  detail?: ReactNode;
+}) {
+  return (
+    <div
+      style={{
+        padding: 14,
+        borderRadius: 10,
+        background: "var(--neutral-alpha-weak)",
+        textAlign: "center",
+      }}
+    >
+      <strong style={{ display: "block", fontSize: 22 }}>{value}</strong>
+      <span style={{ display: "block", fontSize: 13 }}>{label}</span>
+      {detail && <small style={{ display: "block", marginTop: 4 }}>{detail}</small>}
+    </div>
+  );
+}
+
+export function Terminal({
+  title = "Terminal",
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      style={{
+        margin: "16px 0",
+        borderRadius: 10,
+        overflow: "hidden",
+        border: "1px solid var(--neutral-border-medium)",
+      }}
+    >
+      <div
+        style={{
+          padding: "8px 12px",
+          fontSize: 12,
+          fontWeight: 600,
+          background: "var(--neutral-alpha-weak)",
+          borderBottom: "1px solid var(--neutral-border-medium)",
+        }}
+      >
+        {title}
+      </div>
+      <div style={{ padding: 12 }}>{children}</div>
+    </section>
+  );
+}
+
+export function FileTree({
+  title = "Project structure",
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      style={{
+        margin: "16px 0",
+        borderRadius: 10,
+        border: "1px solid var(--neutral-border-medium)",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          padding: "8px 12px",
+          fontSize: 12,
+          fontWeight: 600,
+          background: "var(--neutral-alpha-weak)",
+        }}
+      >
+        {title}
+      </div>
+      <div style={{ padding: 12 }}>{children}</div>
+    </section>
+  );
+}
+
+export function Figure({
+  src,
+  alt = "",
+  caption,
+  width = "100%",
+}: {
+  src: string;
+  alt?: string;
+  caption?: string;
+  width?: string;
+}) {
+  if (!src) return null;
+  return (
+    <figure style={{ margin: "18px 0", textAlign: "center" }}>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        style={{ display: "inline-block", width, maxWidth: "100%", height: "auto" }}
+      />
+      {caption && (
+        <figcaption
+          style={{
+            marginTop: 8,
+            color: "var(--neutral-on-background-weak)",
+            fontSize: 12,
+          }}
+        >
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+export function Timeline({ children }: { children: ReactNode }) {
+  return (
+    <ol
+      style={{
+        listStyle: "none",
+        padding: 0,
+        margin: "18px 0",
+        borderLeft: "2px solid var(--neutral-border-medium)",
+      }}
+    >
+      {children}
+    </ol>
+  );
+}
+
+export function TimelineItem({
+  date,
+  title,
+  children,
+}: {
+  date?: ReactNode;
+  title?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <li style={{ padding: "0 0 18px 18px", lineHeight: 1.7 }}>
+      {date && <div style={{ fontSize: 12, color: "var(--neutral-on-background-weak)" }}>{date}</div>}
+      {title && <strong style={{ display: "block" }}>{title}</strong>}
+      <div>{children}</div>
+    </li>
+  );
+}
+
