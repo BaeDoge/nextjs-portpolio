@@ -40,9 +40,37 @@ The time complexity of this algorithm is O(n^2) and the space complexity is O(n)
 
 The most straightforward method is a brute-force search over all triples, fixing i and choosing j and k in order while comparing distances. This approach has O(n^3) time complexity, which for n=500 requires about 125 million operations and may exceed time limits. Therefore, the O(n^2) hash map method described above is more efficient. Alternatively, one could sort the distances for each point and group equal distances, but the hash map approach is superior in terms of complexity.
 
+```python
+def numberOfBoomerangsBruteForce(points):
+    total = 0
+    n = len(points)
+
+    for i in range(n):
+        for j in range(n):
+            if j == i:
+                continue
+            dx1 = points[i][0] - points[j][0]
+            dy1 = points[i][1] - points[j][1]
+            distance1 = dx1 * dx1 + dy1 * dy1
+
+            for k in range(n):
+                if k == i or k == j:
+                    continue
+                dx2 = points[i][0] - points[k][0]
+                dy2 = points[i][1] - points[k][1]
+                distance2 = dx2 * dx2 + dy2 * dy2
+
+                if distance1 == distance2:
+                    total += 1
+
+    return total
+```
+
+This implementation checks every ordered triple of distinct points. Its time complexity is O(n³), and its auxiliary space complexity is O(1). It is useful as a straightforward reference, but the O(n²) frequency-map solution is preferable for the given constraints.
+
 ## Additional Notes
 
-Using integer squared distances enables exact comparison. When n=1, no boomerangs exist, so the function should return 0. The coordinate range is -10^4 to 10^4, so squared distances are at most approximately 2*10^8, which fits in an integer type. Python's dictionary provides average O(1) insertion and lookup, allowing the entire algorithm to run in O(n^2) time.
+Using integer squared distances enables exact comparison. When n=1, no boomerangs exist, so the function should return 0. Each coordinate ranges from -10^4 to 10^4, so the difference on each axis can be at most 20,000. The maximum squared distance is therefore 20,000² + 20,000² = 8×10^8, which fits in a signed 32-bit integer. Python's dictionary provides average O(1) insertion and lookup, allowing the entire algorithm to run in O(n^2) time.
 
 ## Sources
 
