@@ -58,7 +58,31 @@ Time complexity is O(n), and the recursion stack uses O(log n) space. The self.c
 
 ## Alternative Approaches
 
-Copying the list values into an array and then using index-based recursion simplifies the implementation but requires O(n) extra space. Alternatively, using slow and fast pointers to find the middle node each time yields an intuitive approach but results in O(n log n) time complexity. These alternatives can be chosen based on implementation convenience and the trade-off between time and space.
+Another option is to copy the linked-list values into an array, then build a balanced BST by recursively choosing the middle array element as each subtree root. Array indexing makes each midpoint lookup O(1).
+
+```python
+class Solution:
+    def sortedListToBST_array(self, head):
+        values = []
+        while head is not None:
+            values.append(head.val)
+            head = head.next
+
+        # TreeNode is provided by the LeetCode judge.
+        def build(left, right):
+            if left > right:
+                return None
+
+            mid = (left + right) // 2
+            root = TreeNode(values[mid])
+            root.left = build(left, mid - 1)
+            root.right = build(mid + 1, right)
+            return root
+
+        return build(0, len(values) - 1)
+```
+
+Copying the values takes O(n) time and O(n) space. Building the tree takes O(n) time, with an additional O(log n) recursion stack for a balanced tree. The overall time complexity is O(n), and the auxiliary space complexity is O(n). This approach is simpler to implement than repeatedly finding the middle of a linked-list segment, but it uses an extra array.
 
 ## Additional Notes
 
