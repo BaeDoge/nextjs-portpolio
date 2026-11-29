@@ -55,11 +55,25 @@ Space Complexity: $O(n)$ — It uses an array of length $n+1$ to store the resul
 ## Alternative Approaches
 
 ### Using a Stack
-Push numbers onto a stack, incrementing them until an `'I'` is encountered. When `'I'` appears, pop all numbers from the stack and add them to the result in reverse order. This arranges the numbers accumulated before the `'I'` in descending order, satisfying the condition if the preceding character was `'D'`. If the stack is not empty at the end, add the remaining numbers in reverse order.
-- Time Complexity: $O(n)$, Space Complexity: $O(n)$ (due to stack usage)
 
-### Direct Simulation
-Simply iterate through numbers from $0$ to $n$ to find a number that satisfies the condition among unused numbers. Since finding an available number may require additional search at each step, the implementation becomes complex, and if not optimized, the time complexity can approach $O(n^2)$. Therefore, this is not an efficient approach.
+Push each number onto a stack. When the corresponding character is `I`, or after the final number has been pushed, pop all pending numbers into the result. This reverses each run of values associated with `D` characters.
+
+```python
+def diStringMatch_stack(s: str) -> list[int]:
+    stack = []
+    result = []
+
+    for value in range(len(s) + 1):
+        stack.append(value)
+        if value == len(s) or s[value] == 'I':
+            while stack:
+                result.append(stack.pop())
+
+    return result
+```
+
+Every number is pushed and popped once, so the time complexity is O(n) and the auxiliary space complexity is O(n).
+
 
 ## Additional Notes
 
