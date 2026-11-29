@@ -17,7 +17,7 @@ The strings consist of only lowercase English letters and have a maximum length 
 For two strings to be anagrams, they must satisfy all of the following conditions:
 First, the lengths of the two strings must be equal.
 Second, the frequency of each character must be exactly the same in both strings.
-Third, since there are no restrictions on character types, a data structure capable of handling all characters is required.
+Third, the input is restricted to lowercase English letters, so each character can be mapped to one of 26 array positions. If the input could contain arbitrary characters, a hash map would be needed instead.
 
 <Steps>
 <Step title="Length Comparison">If the lengths of the two strings differ, they cannot be anagrams, so return `false`.</Step>

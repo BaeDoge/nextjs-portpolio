@@ -1,7 +1,7 @@
 ---
 title: "[Coding Test] Binary Tree Level Order Traversal Algorithm"
 publishedAt: "2026-11-10"
-summary: "Implements level order traversal of a binary tree."
+summary: "Traverse a binary tree level by level from left to right using BFS and recursive DFS."
 tag: "Algorithm"
 ---
 
@@ -51,7 +51,30 @@ The time complexity is O(n) and the additional space complexity is O(n).
 
 ## Alternative Approaches
 
-Using DFS, you can store level information at each node and recursively traverse to obtain the same result. This method increases stack space usage by the tree depth, resulting in O(n) space complexity in the worst case. Although both BFS and DFS have O(n) time complexity, BFS is more straightforward to implement because queue operations are simpler.
+Recursive DFS can produce the same level-by-level result by carrying the current depth through each call. When a depth is first reached, create a new result list; then append the current node's value and visit the left and right children.
+
+```python
+from __future__ import annotations
+from typing import List, Optional
+
+# TreeNode is provided by the LeetCode judge.
+def levelOrder_dfs(root: Optional[TreeNode]) -> List[List[int]]:
+    result = []
+
+    def dfs(node: Optional[TreeNode], depth: int) -> None:
+        if node is None:
+            return
+        if depth == len(result):
+            result.append([])
+        result[depth].append(node.val)
+        dfs(node.left, depth + 1)
+        dfs(node.right, depth + 1)
+
+    dfs(root, 0)
+    return result
+```
+
+The traversal takes O(n) time. The recursion stack uses O(h) auxiliary space, where h is the tree height, excluding the returned result. A highly skewed tree can make the recursion depth O(n), so queue-based BFS is safer for very deep trees in Python.
 
 ## Additional Notes
 
