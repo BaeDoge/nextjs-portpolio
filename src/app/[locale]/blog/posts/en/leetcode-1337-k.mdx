@@ -56,6 +56,8 @@ class Solution:
 
 ```python
 # linear search + sort (implementation simpler, fast enough given constraints)
+from typing import List
+
 class Solution:
     def kWeakestRows(self, mat: List[List[int]], k: int) -> List[int]:
         rows = [(sum(row), i) for i, row in enumerate(mat)]

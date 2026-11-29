@@ -13,23 +13,6 @@ Given an array of distinct scores, determine each player's rank. Ranks are assig
 
 The simplest method is to sort the scores in descending order and then map each score to its rank. After building a mapping from score to rank, iterate through the original array and replace each score with its rank. This sorting-based approach runs in O(n log n) time and uses O(n) extra space.
 
-```python
-def findRelativeRank(score):
-    # Sort in descending order
-    sorted_scores = sorted(score, reverse=True)
-    rank_map = {}
-    for i, s in enumerate(sorted_scores):
-        if i == 0:
-            rank_map[s] = "Gold Medal"
-        elif i == 1:
-            rank_map[s] = "Silver Medal"
-        elif i == 2:
-            rank_map[s] = "Bronze Medal"
-        else:
-            rank_map[s] = str(i + 1)
-    return [rank_map[s] for s in score]
-```
-
 ## Solution
 
 The solution follows the same sorting-based approach. We sort the scores, assign medals or numeric strings based on the sorted index, and then apply the mapping back to the original order. Time complexity is O(n log n) and space complexity is O(n).

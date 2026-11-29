@@ -27,7 +27,22 @@ The method first determines the maximum number of candies in the `candies` array
 
 ## Alternative Approaches
 
-You can also find the maximum by iterating through the array manually without using the `max` function. Use a loop to compute `maxCandies` and then another loop to fill the result array. This still runs in O(n) time and O(n) space but results in more verbose code. Another alternative is to sort the `candies` array and compare each element to the largest value, but sorting takes O(n log n) time, which is less efficient.
+The maximum can also be found with an explicit loop instead of Python's `max()`. First compute the largest value, then build the boolean result in a second pass.
+
+```python
+def kidsWithCandiesManual(candies, extraCandies):
+    max_candies = candies[0]
+    for candy in candies[1:]:
+        if candy > max_candies:
+            max_candies = candy
+
+    result = []
+    for candy in candies:
+        result.append(candy + extraCandies >= max_candies)
+    return result
+```
+
+This alternative also takes O(n) time and O(n) space including the returned list. Sorting would add an unnecessary O(n log n) step when only the maximum value is needed.
 
 ## Additional Notes
 
