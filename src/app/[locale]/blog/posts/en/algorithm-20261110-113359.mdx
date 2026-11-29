@@ -1,7 +1,7 @@
 ---
 title: "[Coding Test] Target Array Creation Simulation"
 publishedAt: "2026-11-10"
-summary: "This is a simulation problem that constructs a target array by inserting elements according to rules using nums and index arrays."
+summary: "Build the final target array by inserting each value from nums at the corresponding position in index."
 tag: "Algorithm"
 ---
 
@@ -27,9 +27,9 @@ def create_target_array(nums, index):
 
 Time complexity is O(n²) in the worst case due to insertion operations, and space complexity is O(n) for the `target` array.
 
-## Alternative Approaches
+## Approach Choice
 
-Since the array size is small (≤ 100), direct insertion simulation is the simplest and fastest implementation. Even with optimization using other data structures, the swap cost would be larger, so this approach is preferred in actual coding tests.
+With at most 100 elements, Python's `list.insert()` keeps the implementation simple and is easily fast enough. A more complex data structure would add implementation overhead without a meaningful benefit for this constraint.
 
 ## Additional Notes
 
