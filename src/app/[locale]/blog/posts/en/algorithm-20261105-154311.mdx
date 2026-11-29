@@ -39,7 +39,24 @@ Time Complexity: O(n²), Space Complexity: O(1)
 
 ## Alternative Approaches
 
-A dynamic programming (DP) approach is also possible. Use `dp[i][j]` to store whether the substring `s[i..j]` is a palindrome. This method requires O(n²) time and O(n²) space, although the code may be more complex. Both approaches have the same time complexity, but DP uses more memory.
+Dynamic programming can also count palindromic substrings. Let `dp[left][right]` indicate whether `s[left:right+1]` is a palindrome. The substring is a palindrome when its boundary characters match and either its length is at most two or its inner substring is already known to be a palindrome.
+
+```python
+def countSubstrings_dp(s: str) -> int:
+    n = len(s)
+    dp = [[False] * n for _ in range(n)]
+    count = 0
+
+    for right in range(n):
+        for left in range(right, -1, -1):
+            if s[left] == s[right] and (right - left < 2 or dp[left + 1][right - 1]):
+                dp[left][right] = True
+                count += 1
+
+    return count
+```
+
+The DP table takes O(n²) time and O(n²) space. The center-expansion solution has the same O(n²) worst-case time complexity but uses O(1) auxiliary space.
 
 ## Additional Notes
 
