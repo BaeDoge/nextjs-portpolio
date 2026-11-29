@@ -1,67 +1,63 @@
 ---
-title: "[Troubleshooting] Dynamically Calling Module Functions via String"
+title: "[Troubleshooting] Calling a Module Function by a String Name"
 publishedAt: "2026-11-11"
-summary: "This note explains how to dynamically invoke a module function using its name stored in a string variable."
+summary: "Shows how to resolve a function name stored in a string to a module attribute and call it safely without eval or an invented call helper."
 tag: "Troubleshooting"
 ---
 
 ## Symptom
 
-When attempting to call a module function using a string variable containing the function name, Python does not interpret this automatically.
+The original Stack Overflow question is a usage question rather than a report of a specific traceback: it asks how to call a function in a module when the function name is stored in a string.
 
-<Callout type="warning" title="Error Situation">
-The syntax `call(foo, func_name)` does not exist in Python when `foo` is a variable, and it will result in a NameError.
-</Callout>
+The question uses the following conceptual sketch:
 
-```python
+```text
 import foo
-
 func_name = "bar"
-
-# Attempting direct function call (Error occurs)
-# call(foo, func_name) 
-# The above code does not execute; a separate mechanism is required to dynamically reference object attributes.
+call(foo, func_name)  # Conceptual pseudocode, not a built-in Python API
 ```
+
+`call(foo, func_name)` expresses the intended operation, but Python does not provide a built-in `call()` helper that resolves a string to a module function.
 
 ## Cause
 
-In Python, a variable (`foo`) points to a module object, and `bar` is an attribute of that object.
-
-Since a string (`func_name`) is merely text, there is no built-in mechanism to directly link it to the logic for exploring or calling attributes of a module object.
-
-Therefore, you must explicitly perform the process of finding the object corresponding to the string name.
+A module variable such as `math` refers to a module object. A string such as `"sqrt"` is only text; it is not the function object itself. Python requires an explicit attribute lookup to resolve that name to a callable.
 
 ## Solution
 
-Use the built-in `getattr` function to dynamically retrieve the attribute (function) with the string name from the module object, and then call it.
+Use the built-in `getattr()` to retrieve the attribute whose name is stored in the string, then verify that the returned object is callable before invoking it.
 
 ```python
-import foo
+import math
 
-func_name = "bar"
+module = math
+func_name = "sqrt"
 
-# Get the function object using getattr(target_object, 'attribute_name')
-bar_func = getattr(foo, func_name)
+# Resolve the named attribute from the module.
+func = getattr(module, func_name, None)
 
-# Call the retrieved function object
-result = bar_func()
+if not callable(func):
+    raise ValueError(f"Unknown or disallowed function: {func_name}")
+
+result = func(9)
+print(result)  # 3.0
 ```
 
 <Steps>
-<Step title="Prepare the module or class instance">
-Prepare the module or class instance containing the function you want to call.
+<Step title="Prepare the module">
+Import the module that contains the function.
 </Step>
-<Step title="Get the function object using getattr">
-Assign the function object to a variable using `getattr(target_object, 'function_name_string')`.
+<Step title="Resolve the function name">
+Use `getattr(module, func_name)` to retrieve the attribute named by the string.
 </Step>
-<Step title="Call the function">
-Execute the assigned variable by adding parentheses, just like a normal function call.
+<Step title="Validate and call">
+Check that the resolved object is callable, then invoke it with the required arguments.
 </Step>
 </Steps>
 
 ## Alternative Solutions
 
-You can use the `locals()` or `globals()` functions to call functions from the current local or global namespace using a string.
+If the functions are defined at the top level of the current module, `globals()` can retrieve a function by its global name. Check that the result is callable before invoking it:
 
 ```python
 def my_function():
@@ -69,40 +65,46 @@ def my_function():
 
 func_name = "my_function"
 
-# Get the function object from the current local namespace and call it
-result = locals()[func_name]()
+func = globals().get(func_name)
+if not callable(func):
+    raise ValueError(f"Unknown or disallowed function: {func_name}")
+
+result = func()
 ```
 
+`globals()` only looks in the current module's global namespace. It is not a general replacement for module attribute lookup.
+
 <Compare>
-<ComparePanel title="Using getattr" tone="good">
-It is universally applicable for accessing object attributes such as modules, classes, and instances, and allows you to clearly specify the namespace path.
+<ComparePanel title="getattr()" tone="good">
+Use it to retrieve an attribute from a known module, class, or instance.
 </ComparePanel>
-<ComparePanel title="Using locals()/globals()" tone="info">
-It can only access functions within the local or global scope of the currently executing function, so `getattr` is more suitable for modularized code.
+<ComparePanel title="globals()" tone="info">
+Use it only when the target function is defined in the current module's global namespace.
 </ComparePanel>
 </Compare>
 
 ## Additional Notes
 
-If you need to import the module itself dynamically, you can use the `__import__` function.
+If the module name itself is dynamic, use `importlib.import_module()` rather than `__import__()` for clearer code. Do not pass untrusted external input directly to `getattr()` and execute the result. Prefer an explicit allowlist of functions that callers are allowed to invoke.
 
 ```python
-module_name = "foo"
-func_name = "bar"
+from importlib import import_module
 
-# Dynamic import of module
-module = __import__(module_name)
+module = import_module("math")
+allowed_functions = {"sqrt": module.sqrt}
+func_name = "sqrt"
 
-# Dynamic call of module function
-func = getattr(module, func_name)
-func()
+func = allowed_functions.get(func_name)
+if func is None:
+    raise ValueError("Function name is not allowed.")
+
+result = func(9)
 ```
 
-`getattr` applies equally to various object types, including class instance bound methods, module-level methods, and class methods.
-In actual code, it is recommended to pre-check with `hasattr` or use a `try-except` block to handle the `AttributeError` that may occur if the function does not exist.
+`getattr()` works with module attributes, bound instance methods, and class methods. If the requested attribute does not exist and no default is provided, it raises `AttributeError`.
 
 ## Sources
 
-- StackOverflow: [Calling a function of a module by using its name (a string)](https://stackoverflow.com/questions/3061/calling-a-function-of-a-module-by-using-its-name-a-string) — Author: ricree(question), Patrick Johnmeyer(answer) (CC BY-SA)
-- Tistory: [[python] 이름(문자열)을 사용하여 모듈의 함수 호출](https://zooheon.tistory.com/entry/python-%EC%9D%B4%EB%A6%84%EB%AC%B8%EC%9E%90%EC%97%B4%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EC%97%AC-%EB%AA%A8%EB%93%88%EC%9D%98-%ED%95%A8%EC%88%98-%ED%98%B8%EC%B6%9C) — Author: 잡다한 이야기
-- Tistory: [[Python] if __name__ == "__main__": 의미](https://pinocc.tistory.com/175) — Author: 땅뚱 창고
+- Stack Overflow: [Calling a function of a module by using its name (a string)](https://stackoverflow.com/questions/3061/calling-a-function-of-a-module-by-using-its-name-a-string) — Authors: ricree (question), Patrick Johnmeyer (answer) (CC BY-SA)
+- Python documentation: [Built-in Functions — getattr, globals, callable](https://docs.python.org/3/library/functions.html)
+- Python documentation: [importlib.import_module](https://docs.python.org/3/library/importlib.html#importlib.import_module)
