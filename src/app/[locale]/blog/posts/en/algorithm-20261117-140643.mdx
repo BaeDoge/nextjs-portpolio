@@ -11,7 +11,11 @@ A gene string consists of 8 characters, each being 'A', 'C', 'G', or 'T'. A sing
 
 ## Approach
 
+## Approach
+
 Use BFS to find the shortest path from `startGene` to `endGene`. At each step, iterate over each position of the current string and try all four possible characters; if the resulting string is in `bank` and not visited, add it to the queue. When `endGene` is reached, return the current step count.
+
+## Solution
 
 ```python
 from collections import deque
@@ -43,7 +47,7 @@ def minMutation(startGene: str, endGene: str, bank: list[str]) -> int:
     return -1
 ```
 
-## Solution
+This BFS returns the minimum number of mutations. `bank_set` provides average O(1) membership checks, and `visited` prevents duplicate exploration. For each of at most N visited genes, the algorithm considers up to 3 replacements at each of L positions. Constructing each candidate costs O(L), so the worst-case time complexity is O(N·L²), with O(N·L) auxiliary space.
 
 The above BFS code computes the minimum number of mutations. `bank_set` provides O(1) lookups, and `visited` set prevents duplicate exploration. The search continues until `endGene` is reached or the queue is empty. There are at most 3 replacement characters for each of the L positions of each visited gene. Creating each candidate string takes O(L) time, so the worst-case time complexity is O(N·L²). The visited set and queue store gene strings, giving O(N·L) auxiliary space.
 
@@ -55,8 +59,48 @@ print(minMutation("AACCGGTT", "AAACGGTA", ["AACCGGTA","AACCGCTA","AAACGGTA"]))  
 
 ## Alternative Approaches
 
-- **Bidirectional BFS:** Start BFS from both `startGene` and `endGene` simultaneously and find a meeting point, reducing the search space. This can reduce the number of explored states in practice. The worst-case time complexity still includes candidate-string construction and is O(N·L²).
-- **DFS + Memoization:** For each string, explore all reachable strings and store the shortest path to `endGene`. This approach is similar to BFS for small banks but may suffer from performance degradation due to repeated exploration in larger banks.
+Bidirectional BFS searches outward from both `startGene` and `endGene`. At each round, it expands the smaller frontier and returns when the two frontiers meet.
+
+```python
+def minMutationBidirectional(startGene: str, endGene: str, bank: list[str]) -> int:
+    if startGene == endGene:
+        return 0
+
+    bank_set = set(bank)
+    if endGene not in bank_set:
+        return -1
+
+    front = {startGene}
+    back = {endGene}
+    visited = {startGene, endGene}
+    genes = "ACGT"
+    steps = 0
+
+    while front and back:
+        if len(front) > len(back):
+            front, back = back, front
+
+        next_front = set()
+        for gene in front:
+            for i in range(len(gene)):
+                for char in genes:
+                    if char == gene[i]:
+                        continue
+                    candidate = gene[:i] + char + gene[i + 1:]
+
+                    if candidate in back:
+                        return steps + 1
+                    if candidate in bank_set and candidate not in visited:
+                        visited.add(candidate)
+                        next_front.add(candidate)
+
+        front = next_front
+        steps += 1
+
+    return -1
+```
+
+Including candidate-string construction, the worst-case time complexity is O(N·L²), and the auxiliary space complexity is O(N·L). Bidirectional search often reduces the number of visited states, although the practical benefit depends on the structure of the search graph.
 
 ## Additional Notes
 

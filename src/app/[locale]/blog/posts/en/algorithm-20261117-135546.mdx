@@ -31,7 +31,17 @@ The time complexity is O(n) and the space complexity is O(n) for storing the res
 
 ## Alternative Approaches
 
-Using Python's list comprehension, the implementation can be shortened. For example, `result = [nums[i//2] if i % 2 == 0 else nums[n + i//2] for i in range(2*n)]` produces the same result. The algorithmic time complexity remains O(n), and the indexing logic is identical to the loop approach.
+A list comprehension can express the same indexing rule more compactly. Even positions take elements from the first half, while odd positions take elements from the second half.
+
+```python
+def shuffleWithComprehension(nums: list[int], n: int) -> list[int]:
+    return [
+        nums[i // 2] if i % 2 == 0 else nums[n + i // 2]
+        for i in range(2 * n)
+    ]
+```
+
+This also takes O(n) time and O(n) space for the returned list. It has the same asymptotic complexity as the loop-based solution; only the expression style differs.
 
 ## Additional Notes
 
