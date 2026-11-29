@@ -74,8 +74,8 @@ class Solution:
         return dfs(needs)
 ```
 
-- **Time Complexity**: $O(M^N)$ or $O(S \cdot M^N)$. Here, $N$ is the number of item types (max 6), $M$ is the max required quantity per item (max 10), and $S$ is the number of offers. Thanks to memoization, in practice, far fewer states are explored.
-- **Space Complexity**: $O(M^N)$. The `memo` table uses space proportional to the size of the state space, and the recursive call stack depth is also at most $N \times M$.
+- **Time Complexity**: Let $K=\prod_{i=1}^{N}(needs_i+1)$ be the number of possible quantity states. Each state checks up to $S$ offers, and each offer compares at most $N$ item quantities, so the worst-case time complexity is $O(K \cdot (S+1) \cdot N)$.
+- **Space Complexity**: $O(K)$. The memoization table stores up to $K$ states, and the recursion stack is bounded by the total number of remaining items, which is no greater than the number of quantity states.
 
 ## Alternative Approaches
 
