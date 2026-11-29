@@ -72,7 +72,37 @@ The stack space used is proportional to the depth of the recursive calls. Theref
 
 ## Alternative Approaches
 
-When deleting a node with two children in a BST, instead of choosing the minimum value from the right subtree as the replacement value, you can use the maximum value from the left subtree. Both are logical methods to maintain the sorted order of the BST. If using the maximum value from the left subtree, replace the current node's value with the largest value from the left subtree, and then recursively delete that maximum node. This approach shares the same principle as using the minimum value from the right subtree, resulting in no difference in time complexity $O(height)$ or space complexity $O(height)$.
+When deleting a node with two children, you can use the maximum value from the left subtree (the in-order predecessor) instead of the minimum value from the right subtree. This is the largest value that remains smaller than the replacement node. After copying that value into the target node, recursively delete the original predecessor node from the left subtree.
+
+```python
+from typing import Optional
+
+class Solution:
+    def deleteNode_predecessor(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
+        if root is None:
+            return None
+
+        if key < root.val:
+            root.left = self.deleteNode_predecessor(root.left, key)
+        elif key > root.val:
+            root.right = self.deleteNode_predecessor(root.right, key)
+        else:
+            if root.left is None:
+                return root.right
+            if root.right is None:
+                return root.left
+
+            predecessor = root.left
+            while predecessor.right:
+                predecessor = predecessor.right
+
+            root.val = predecessor.val
+            root.left = self.deleteNode_predecessor(root.left, predecessor.val)
+
+        return root
+```
+
+Searching for the target, finding the predecessor, and removing the original predecessor each take time proportional to the tree height. The time and recursive-stack space complexities are both O(height). This is the symmetric counterpart to replacing the node with its in-order successor.
 
 ## Additional Notes
 

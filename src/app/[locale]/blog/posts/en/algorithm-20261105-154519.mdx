@@ -34,7 +34,23 @@ Space Complexity: O(1) (excluding output array) - The input array is modified di
 
 ## Alternative Approaches
 
-Using a Hash Map or Set to store elements is another method. This approach allows checking for duplicates in O(n) time by inserting all elements once. However, since it stores all elements in the hash map or set, the space complexity becomes O(n), which fails to meet the constant space constraint of the problem. Sorting-based methods result in O(n log n) time complexity, making them less efficient.
+A Hash Map or Set requires O(n) extra space, so it does not satisfy this problem's constraint. Instead, cyclic placement can move each value `x` toward index `x - 1`. If that position already contains the same value, the duplicate has been found and the algorithm advances to the next index without swapping.
+
+```python
+def findDuplicates_cyclic_sort(nums):
+    i = 0
+    while i < len(nums):
+        value = nums[i]
+        target = value - 1
+        if value != i + 1 and nums[target] != value:
+            nums[i], nums[target] = nums[target], nums[i]
+        else:
+            i += 1
+
+    return [value for i, value in enumerate(nums) if value != i + 1]
+```
+
+Every successful swap places at least one value in its correct position, so the total number of swaps is O(n). A final scan collects values that do not match their index plus one. The time complexity is O(n), and the auxiliary space complexity is O(1), excluding the returned list. The input array is modified in place.
 
 ## Additional Notes
 
