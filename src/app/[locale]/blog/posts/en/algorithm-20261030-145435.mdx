@@ -78,7 +78,7 @@ def luckyNumbers(matrix):
 ```
 
 Time Complexity: Calculating the minimum value for each row takes $O(m \times n)$, and finding the maximum value for each column and comparing it with the corresponding row's minimum value takes $O(m \times n)$, resulting in an overall time complexity of $O(m \times n)$.
-Space Complexity: The array used to store the minimum values of rows requires $O(n)$ space.
+Space Complexity: The `row_mins` array stores one value per row, so it requires $O(m)$ space, where $m$ is the number of rows.
 
 ## Additional Notes
 
