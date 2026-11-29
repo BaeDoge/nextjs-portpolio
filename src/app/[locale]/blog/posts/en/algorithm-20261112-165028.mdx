@@ -39,12 +39,12 @@ def countBits_kernighan(n: int) -> list[int]:
     return ans
 ```
 
-Both methods run in linear time, but the shift‑based solution performs fewer operations and can be slightly faster in practice.
+Both methods run in O(n) time and O(n) space. Their practical speed depends on the Python implementation and input range, so benchmark them in the target environment if performance is important.
 
 ## Additional Notes
 
 - Satisfies the follow‑up requirements of O(n) time, single pass, and no use of built‑in functions.
-- `i >> 1` is equivalent to `i // 2`, and `i & 1` is equivalent to `i % 2`. Bitwise operations are faster than constant‑time arithmetic.
+- `i >> 1` is equivalent to `i // 2`, and `i & 1` is equivalent to `i % 2`. These bitwise expressions make the recurrence explicit, but Python does not guarantee that they are always faster than arithmetic equivalents.
 - If memory optimization is needed, it could be streamed via a generator, but the problem requires returning an array.
 
 ## Sources

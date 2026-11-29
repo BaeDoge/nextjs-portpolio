@@ -48,6 +48,22 @@ Space complexity: O(1) (only a constant number of variables used)
 
 This problem is most naturally solved with a greedy approach. Dynamic programming can also be applied. Define `dp[i]` as the length of the longest continuous increasing subsequence ending at `nums[i]`. Then, if `nums[i] > nums[i-1]`, `dp[i] = dp[i-1] + 1`; otherwise, `dp[i] = 1`. The final answer is the maximum value in the `dp` array.
 
+```python
+class Solution:
+    def findLengthOfLCIS_dp(self, nums: list[int]) -> int:
+        if not nums:
+            return 0
+
+        dp = [1] * len(nums)
+        for i in range(1, len(nums)):
+            if nums[i] > nums[i - 1]:
+                dp[i] = dp[i - 1] + 1
+
+        return max(dp)
+```
+
+This implementation takes O(n) time and O(n) space because it stores one DP value per position. It has the same time complexity as the greedy solution but retains the full state array.
+
 <Compare>
 <ComparePanel title="Greedy (current solution)" tone="good">
 The space complexity can be optimized to O(1). Since only the previous state is needed, there is no need to store the entire DP table.

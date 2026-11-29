@@ -55,24 +55,24 @@ class Solution:
 
 ## Alternative Approaches
 
-Another approach is to use a Hash Set to remove duplicates and then refill the array in sorted order.
+A Hash Set is not a valid alternative under this problem's constraints because it requires O(n) extra space and does not modify the input array in place.
 
-While a Hash Set automatically removes duplicate values, it does not guarantee insertion or sorted order. Therefore, the elements stored in the set must be sorted again.
+Since the input is sorted, equal values form consecutive groups. `itertools.groupby()` can iterate over those groups, and we can overwrite the front of the original list with one representative value per group.
 
-This approach has a time complexity of $O(n \log n)$. Even though the input is a sorted array, using a set loses the sorting information, requiring a re-sorting process. Additionally, it requires $O(n)$ extra space to store the set.
+```python
+from itertools import groupby
+from typing import List
 
-<Compare>
-<ComparePanel title="Two Pointers" tone="good">
-- Time: $O(n)$
-- Space: $O(1)$
-- Leverages sorted condition
-</ComparePanel>
-<ComparePanel title="Hash Set" tone="bad">
-- Time: $O(n \log n)$
-- Space: $O(n)$
-- Does not leverage sorted condition
-</ComparePanel>
-</Compare>
+class Solution:
+    def removeDuplicates(self, nums: List[int]) -> int:
+        write = 0
+        for value, _ in groupby(nums):
+            nums[write] = value
+            write += 1
+        return write
+```
+
+This approach runs in O(n) time and uses O(1) auxiliary space. It differs from the explicit read/write pointer version by using `groupby()` to identify each consecutive run of equal values, while preserving the in-place requirement.
 
 ## Additional Notes
 
