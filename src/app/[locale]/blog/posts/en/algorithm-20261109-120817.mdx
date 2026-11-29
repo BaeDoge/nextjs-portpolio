@@ -64,7 +64,7 @@ The core algorithm logic remains the same, but you can use ASCII code difference
 
 <Compare>
 <ComparePanel title="Existing (using int())" tone="good">The standard method in Python to convert characters to integers using `int()`.</ComparePanel>
-<ComparePanel title="Proposed (using ord())" tone="neutral">An alternative method that reduces conversion overhead by directly using ASCII code differences.</ComparePanel>
+<ComparePanel title="Alternative (using ord())" tone="neutral">This converts digit characters by subtracting their ASCII codes. It is not guaranteed to be faster, so benchmark both versions if performance matters.</ComparePanel>
 </Compare>
 
 ```python

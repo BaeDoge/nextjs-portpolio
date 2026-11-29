@@ -79,9 +79,40 @@ class Solution:
 
 ## Alternative Approaches
 
-**Using a DP Table**: Instead of recursion, a multi-dimensional array (DP Table) can be used. Each dimension represents the required quantity of an item, defining the state as `dp[a][b][c]...`. The initial values are filled with the cost of buying at individual prices, and the minimum value can be updated sequentially by applying offers one by one. This approach requires a more lengthy implementation but may have a smaller constant time factor due to the absence of recursion overhead.
+A bottom-up DP can evaluate every possible quantity state in increasing order instead of using recursion. `dp[state]` stores the minimum cost to buy the quantities represented by that state. Start with the cost of buying all items individually, then try each special offer that fits within the current quantities.
 
-**Enhanced Branch and Bound**: The search space can be reduced by pre-filtering offers where the unit price is higher than or equal to the individual item price. Additionally, applying the most cost-effective offers first in the recursion order can help find the optimal solution faster, improving pruning efficiency.
+```python
+from itertools import product
+from typing import List
+
+class Solution:
+    def shoppingOffers_bottom_up(self, price: List[int], special: List[List[int]], needs: List[int]) -> int:
+        n = len(price)
+        zero = tuple(0 for _ in range(n))
+        dp = {zero: 0}
+
+        ranges = [range(need + 1) for need in needs]
+        for state in product(*ranges):
+            if state == zero:
+                continue
+
+            best = sum(state[i] * price[i] for i in range(n))
+            for offer in special:
+                counts = offer[:-1]
+                if not any(counts):
+                    continue
+                if all(state[i] >= counts[i] for i in range(n)):
+                    previous = tuple(state[i] - counts[i] for i in range(n))
+                    best = min(best, dp[previous] + offer[-1])
+
+            dp[state] = best
+
+        return dp[tuple(needs)]
+```
+
+The states are enumerated in increasing coordinate order. Subtracting a valid offer produces a state that is no greater in any coordinate and smaller in at least one, so its minimum cost has already been computed. The time complexity is O(K · (S+1) · N), and the space complexity is O(K), where K is the number of quantity states, S is the number of offers, and N is the number of item types.
+
+An offer can be discarded when its price is greater than or equal to the cost of buying the same quantities individually. Compare the offer price with `sum(quantity × unit price)`, not with an unweighted sum of item prices.
 
 ## Additional Notes
 
