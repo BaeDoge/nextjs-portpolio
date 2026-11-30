@@ -87,11 +87,9 @@ python -m py_compile path/to/your_script.py
 
 ## 비슷한 오류와 구분하기
 
-| 오류 메시지 | 의미 |
-| --- | --- |
-| IndentationError: unexpected indent | 새 블록이 시작되지 않았는데 들여쓰기가 추가됨 |
-| IndentationError: expected an indented block | 콜론으로 끝나는 블록 선언 다음에 본문 들여쓰기가 빠짐 |
-| TabError: inconsistent use of tabs and spaces in indentation | 탭과 공백을 혼용해 들여쓰기 해석이 모호함 |
+- **IndentationError: unexpected indent**: 새 블록이 시작되지 않았는데 들여쓰기가 추가된 경우입니다.
+- **IndentationError: expected an indented block**: 콜론으로 끝나는 블록 선언 다음에 본문 들여쓰기가 빠진 경우입니다.
+- **TabError: inconsistent use of tabs and spaces in indentation**: 탭과 공백을 혼용해 들여쓰기 해석이 모호한 경우입니다.
 
 오류가 발생한 줄만 무조건 왼쪽으로 당기기보다는, 해당 문장이 함수나 조건문 안에 있어야 하는지 먼저 확인하는 것이 중요합니다. 실제 원인은 표시된 줄보다 앞선 블록 선언이나 들여쓰기에서 시작됐을 수도 있습니다.
 
