@@ -105,11 +105,9 @@ Consider this option only when there is a clear reason to install directly into 
 
 ## Summary
 
-| Situation | Recommended approach |
-| --- | --- |
-| PyPI libraries used by an application | Install with pip inside a venv |
-| A library provided by the OS package manager | Install with apt |
-| A special container that must install into system Python | Understand the risk before considering --break-system-packages |
+- **PyPI libraries used by an application**: install them with pip inside a virtual environment.
+- **A library provided by the OS package manager**: install it with apt.
+- **A special container that must install into system Python**: understand the risk before considering --break-system-packages.
 
 When this error occurs in Docker, first inspect the Python executable and check for the EXTERNALLY-MANAGED marker. Then keep application dependencies separate from the system Python installation by using a virtual environment.
 
