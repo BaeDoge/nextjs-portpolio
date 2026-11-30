@@ -105,11 +105,9 @@ python3 -m pip install --break-system-packages -r requirements.txt
 
 ## 정리
 
-| 상황 | 권장 방법 |
-| --- | --- |
-| 애플리케이션에서 사용할 PyPI 라이브러리 | venv 생성 후 pip 설치 |
-| OS 패키지 관리자가 제공하는 라이브러리 | apt install |
-| 시스템 Python에 직접 설치해야 하는 특수한 컨테이너 | 위험을 이해하고 --break-system-packages 검토 |
+- **애플리케이션에서 사용할 PyPI 라이브러리**: 가상환경(venv)을 만든 뒤 pip로 설치합니다.
+- **OS 패키지 관리자가 제공하는 라이브러리**: apt로 설치합니다.
+- **시스템 Python에 직접 설치해야 하는 특수한 컨테이너**: 위험을 이해하고 --break-system-packages 사용을 예외적으로 검토합니다.
 
 Docker에서 이 오류를 만났다면 먼저 실제 Python 경로와 EXTERNALLY-MANAGED 파일의 존재 여부를 확인합니다. 이후 애플리케이션 라이브러리는 가상환경에 설치하는 방식으로 시스템 Python과 분리하는 것이 유지보수에 유리합니다.
 
