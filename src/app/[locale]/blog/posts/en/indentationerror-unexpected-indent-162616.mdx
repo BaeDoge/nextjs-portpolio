@@ -1,89 +1,100 @@
 ---
 title: "[Troubleshooting] IndentationError: unexpected indent"
 publishedAt: "2026-11-26"
-summary: "Explains how to distinguish unexpected indentation from a missing indented block and how to fix inconsistent indentation."
+summary: "Explains why Python reports unexpected indentation, with reproducible examples and practical checks in an editor or from the command line."
 tag: "Troubleshooting"
 ---
 
 ## Symptom
 
-Python raises `IndentationError: unexpected indent` when a line is indented where the interpreter does not expect a new indentation level.
+Running a Python file can produce the following error:
 
-```python
+~~~text
+IndentationError: unexpected indent
+~~~
+
+Python raises this error when a line starts with indentation even though the parser does not expect a new indentation level at that point. It is detected while Python parses the file, before the file's statements are executed.
+
+## Reproducing the error
+
+In the following example, the first statement is already inside the function body. The second statement is indented again even though no new block has been opened.
+
+~~~python
 def greet():
     print("Hello")
         print("Again")  # Unexpected additional indentation
-```
+~~~
 
-A missing indentation after a block-opening statement is a different error: `IndentationError: expected an indented block`.
+The same error can occur when a top-level statement starts with leading whitespace:
 
-```python
+~~~python
+  print("Hello")  # A top-level statement cannot start with indentation
+~~~
+
+A different error occurs when the body of a block-opening statement is not indented:
+
+~~~python
 def greet():
-print("Hello")  # Missing indentation; expected an indented block
-```
+print("Hello")  # IndentationError: expected an indented block
+~~~
 
 ## Cause
 
-Python uses indentation to define code blocks. Common causes include:
+Python uses indentation, rather than braces, to define the beginning and end of code blocks. Common causes include:
 
-1. **Unexpected indentation outside a block**: a line begins with spaces or tabs even though no enclosing block is active.
-2. **Inconsistent indentation**: statements within the same block use different indentation levels.
-3. **Mixed tabs and spaces**: ambiguous indentation can raise `TabError: inconsistent use of tabs and spaces in indentation`, which is distinct from `unexpected indent`.
+1. **Indenting outside a block**: a top-level statement starts with spaces or a tab even though it does not belong to an enclosing block.
+2. **Changing indentation unexpectedly inside a block**: a statement is moved to a deeper indentation level without a preceding statement that opens a nested block.
+3. **Mixing tabs and spaces**: an ambiguous combination can cause Python to raise TabError because it cannot determine a consistent indentation level.
 
-```python
-# Unexpected indentation at module level
- print("This line starts with an unintended space")
-
-# Inconsistent indentation within a block
-def example():
-    print("A")
-      print("B")  # Different indentation level
-```
+Note that **four spaces per indentation level is the style recommended by PEP 8**, not a fixed syntax requirement. Python can accept another consistent indentation width, such as eight spaces. A line is not invalid merely because it uses more than four spaces.
 
 ## Solution
 
-Use four spaces per indentation level, consistently, as recommended by PEP 8. Remove leading tabs and spaces from the affected line, then indent it only when it belongs inside a function, loop, conditional, or another block.
+Start with the file name and line number in the error message. Inspect the leading whitespace on that line and the statement immediately above it. Then decide whether the statement belongs at the current block level or inside a nested block.
 
-<Compare>
-<ComparePanel title="Before (error)" tone="bad">
-```python
-def greet():
-        print("Hello")
-```
-</ComparePanel>
-<ComparePanel title="After (correct)" tone="good">
-```python
+The reproducing example can be corrected by using the same indentation level for both statements in the function body:
+
+~~~python
 def greet():
     print("Hello")
-```
-</ComparePanel>
-</Compare>
+    print("Again")
+~~~
 
-Use your editor’s indentation and formatting tools to normalize the entire file.
+Use this checklist:
 
-![Solution screenshot](/blogs/indentationerror-unexpected-indent-162616-1.png)
+1. Inspect the reported line and the line immediately above it.
+2. Remove unintended leading spaces or tabs.
+3. If the statement belongs inside a function, conditional, or loop, indent it to the same level as the other statements in that block.
+4. Enable visible whitespace in your editor to identify tabs and spaces.
 
-## Alternative Solutions
+Using four spaces per indentation level, as recommended by PEP 8, makes code easier to review and maintain. Configure your editor to insert four spaces when you press Tab if that matches your project convention.
 
-If tabs and spaces may be mixed, display whitespace in your editor and convert tabs to spaces. You can also run Python’s `tabnanny` module to check for ambiguous indentation.
+## Checking for mixed tabs and spaces
 
-```bash
-python -m tabnanny your_script.py
-```
+When indentation may be ambiguous because tabs and spaces are mixed, run Python's tabnanny module:
 
-In Vim, enabling the `list` option makes tabs and spaces visible.
+~~~bash
+python -m tabnanny path/to/your_script.py
+~~~
 
-## Additional Notes
+tabnanny checks for ambiguous indentation caused by whitespace. It is not a general detector for every IndentationError. To check whether the file contains Python syntax errors, you can also compile it without running it:
 
-Do not confuse `unexpected indent` with `expected an indented block`. The latter occurs when a statement ending with a colon is not followed by an indented suite.
+~~~bash
+python -m py_compile path/to/your_script.py
+~~~
 
-```python
-# IndentationError: expected an indented block
-if True:
-print("This line must be indented")
-```
+An editor's formatter can help normalize a file, but review the resulting block structure rather than relying on formatting alone.
+
+## Similar errors
+
+- **IndentationError: unexpected indent**: indentation appears where no new block is expected.
+- **IndentationError: expected an indented block**: the body after a block-opening statement is missing indentation.
+- **TabError: inconsistent use of tabs and spaces in indentation**: tabs and spaces make the indentation level ambiguous.
+
+Do not simply move the reported line to the left without checking its intended scope. The underlying problem can begin in an earlier block or indentation level.
 
 ## Sources
 
-- StackOverflow: [IndentationError: unexpected indent error](https://stackoverflow.com/questions/3920628/indentationerror-unexpected-indent-error) — Author: ian(question), johnsyweb(answer) (CC BY-SA)
+- Python Language Reference: [Indentation](https://docs.python.org/3/reference/lexical_analysis.html#indentation)
+- Python documentation: [tabnanny — Detection of ambiguous indentation](https://docs.python.org/3/library/tabnanny.html)
 - Python Enhancement Proposal: [PEP 8 — Indentation](https://peps.python.org/pep-0008/#indentation)
