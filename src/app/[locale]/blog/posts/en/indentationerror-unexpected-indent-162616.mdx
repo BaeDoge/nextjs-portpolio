@@ -87,11 +87,9 @@ An editor's formatter can help normalize a file, but review the resulting block 
 
 ## Similar errors
 
-| Error message | Meaning |
-| --- | --- |
-| IndentationError: unexpected indent | Indentation appears where no new block is expected |
-| IndentationError: expected an indented block | The body after a block-opening statement is missing indentation |
-| TabError: inconsistent use of tabs and spaces in indentation | Tabs and spaces make the indentation level ambiguous |
+- **IndentationError: unexpected indent**: indentation appears where no new block is expected.
+- **IndentationError: expected an indented block**: the body after a block-opening statement is missing indentation.
+- **TabError: inconsistent use of tabs and spaces in indentation**: tabs and spaces make the indentation level ambiguous.
 
 Do not simply move the reported line to the left without checking its intended scope. The underlying problem can begin in an earlier block or indentation level.
 
