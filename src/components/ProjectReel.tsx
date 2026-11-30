@@ -8,7 +8,7 @@ export default async function ProjectReel() {
   const isEn = locale === "en";
   const prefix = isEn ? "/en" : "";
 
-  const projects = getPostsByLocale(["src", "app", "[locale]", "work", "projects"], locale)
+  const projects = getPostsByLocale("work", locale)
     .filter((p) => /\.(jpe?g|png|webp)$/i.test(p.metadata.images?.[0] ?? ""))
     .sort((a, b) => new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime());
 
