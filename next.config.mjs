@@ -34,16 +34,6 @@ const nextConfig = {
           },
         ],
       },
-      {
-        // MDX/JS 번들 캐시
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
     ];
   },
 };

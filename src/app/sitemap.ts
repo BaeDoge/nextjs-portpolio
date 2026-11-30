@@ -18,8 +18,8 @@ function withLocaleVariants(path: string, lastModified: string) {
 }
 
 export default async function sitemap() {
-  const posts = getPosts(["src", "app", "[locale]", "blog", "posts"]);
-  const projects = getPosts(["src", "app", "[locale]", "work", "projects"]);
+  const posts = getPosts("blog");
+  const projects = getPosts("work");
 
   // 정적 페이지의 수정일은 "오늘"이 아니라 가장 최근 콘텐츠 날짜를 사용합니다.
   const latest = [...posts, ...projects]
