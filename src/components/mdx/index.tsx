@@ -116,6 +116,14 @@ export function ImageGrid({ images }: { images: { src: string; caption?: string 
 // Keep these server-renderable and dependency-free for React Server Components.
 type CalloutKind = "info" | "tip" | "warning" | "success" | "important";
 
+const CALLOUT_META: Record<CalloutKind, { label: string; mark: string; accent: string; background: string }> = {
+  info: { label: "KEY POINT", mark: "i", accent: "#3976A8", background: "#EAF3FA" },
+  tip: { label: "TIP", mark: "✦", accent: "#536EB2", background: "#F0F1FC" },
+  warning: { label: "CAUTION", mark: "!", accent: "#A66B12", background: "#FFF5E2" },
+  success: { label: "CHECKED", mark: "✓", accent: "#23845D", background: "#EAF6EF" },
+  important: { label: "IMPORTANT", mark: "◆", accent: "#A64E47", background: "#FFF0ED" },
+};
+
 export function Callout({
   type = "info",
   title,
@@ -125,27 +133,61 @@ export function Callout({
   title?: string;
   children: ReactNode;
 }) {
-  const accents: Record<CalloutKind, string> = {
-    info: "var(--brand-solid-strong)",
-    tip: "var(--brand-solid-strong)",
-    warning: "#B7791F",
-    success: "#23845D",
-    important: "#B7791F",
-  };
+  const meta = CALLOUT_META[type] ?? CALLOUT_META.info;
   return (
     <aside
       role="note"
       style={{
-        margin: "16px 0",
-        padding: "14px 16px",
-        borderRadius: "0 10px 10px 0",
-        borderLeft: "4px solid " + accents[type],
-        background: "var(--neutral-alpha-weak)",
+        display: "grid",
+        gridTemplateColumns: "32px minmax(0, 1fr)",
+        columnGap: 12,
+        margin: "24px 0",
+        padding: "17px 19px",
+        borderRadius: 14,
+        border: "1px solid " + meta.accent + "35",
+        borderLeft: "5px solid " + meta.accent,
+        background: "linear-gradient(120deg, " + meta.background + " 0%, var(--page-background, #fff) 100%)",
+        boxShadow: "0 8px 22px rgba(30, 50, 40, 0.06)",
         lineHeight: 1.75,
       }}
     >
-      {title && <div style={{ fontWeight: 650, marginBottom: 6 }}>{title}</div>}
-      <div>{children}</div>
+      <span
+        aria-hidden="true"
+        style={{
+          display: "grid",
+          placeItems: "center",
+          width: 30,
+          height: 30,
+          borderRadius: 9,
+          background: meta.accent + "18",
+          color: meta.accent,
+          fontSize: 14,
+          fontWeight: 800,
+        }}
+      >
+        {meta.mark}
+      </span>
+      <div style={{ minWidth: 0 }}>
+        <span
+          style={{
+            display: "block",
+            marginBottom: 3,
+            color: meta.accent,
+            fontSize: 9,
+            fontWeight: 800,
+            letterSpacing: "1px",
+            lineHeight: 1.4,
+          }}
+        >
+          {meta.label}
+        </span>
+        {title && (
+          <strong style={{ display: "block", marginBottom: 7, fontSize: 14, lineHeight: 1.45 }}>
+            {title}
+          </strong>
+        )}
+        <div>{children}</div>
+      </div>
     </aside>
   );
 }
