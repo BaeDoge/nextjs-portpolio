@@ -14,7 +14,20 @@ Personal portfolio of **Seung Ho Bae**, an AI Platform Engineer at KB Kookmin Ba
 - **Gallery:** Selected project and event highlights
 - **AI assistant:** A portfolio Q&A interface grounded in profile and project information
 
-## Selected side projects
+## Selected professional projects
+
+The Work page presents these projects first, in a deliberate order, before independent work:
+
+1. [KB Video Consulting System — New Features and Operations](https://baeseungho.vercel.app/en/work/kb-video-consulting)
+2. [AI Learning Management Platform](https://baeseungho.vercel.app/en/work/ai-lms-platform)
+3. [Generative AI Agent for KB's Customer Chatbot](https://baeseungho.vercel.app/en/work/kb-chatbot-agent)
+4. [AI Virtual Agent PoC](https://baeseungho.vercel.app/en/work/ai-avatar-poc)
+5. [KB AI Financial Assistant](https://baeseungho.vercel.app/en/work/kb-ai-financial-assistant)
+6. [PPG-based Deep Learning Blood Pressure Estimation](https://baeseungho.vercel.app/en/work/etri_blood_pressure)
+7. [Aerial Image Semantic Segmentation](https://baeseungho.vercel.app/en/work/aerial_segmentation)
+8. [ADHD Prediction with Deep Learning](https://baeseungho.vercel.app/en/work/adhd-prediction)
+
+## Selected personal projects
 
 | Project | Description |
 | --- | --- |
@@ -25,6 +38,8 @@ Personal portfolio of **Seung Ho Bae**, an AI Platform Engineer at KB Kookmin Ba
 | [Team Calendar](https://github.com/BaeDoge/python-share-calender) | Shared team calendar, to-do, and work-document platform |
 | [Music Library](https://github.com/BaeDoge/python-youtube-audio-library-crawler) | Music catalog and duration-based background-music mixer |
 | [Knowledge Vault](https://github.com/BaeDoge/python-knowledge-store) | Searchable knowledge base using FastAPI and SQLite FTS5 |
+| [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | LLM-assisted collection and reporting of public technology news |
+| [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Curated card news revisiting material from twenty years ago |
 
 ## Technology
 
