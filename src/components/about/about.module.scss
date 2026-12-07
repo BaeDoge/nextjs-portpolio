@@ -33,16 +33,64 @@
 }
 
 .experienceItem {
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--neutral-alpha-medium);
-    border-radius: 12px;
-    background: var(--neutral-alpha-weak);
-    line-height: 1.85;
+    position: relative;
+    padding: 1.05rem 1.2rem 1.1rem 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--brand-solid-strong) 14%, transparent);
+    border-left: 2px solid color-mix(in srgb, var(--brand-solid-strong) 58%, transparent);
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            132deg,
+            color-mix(in srgb, var(--page-background) 76%, transparent),
+            color-mix(in srgb, var(--brand-solid-strong) 4%, transparent)
+        );
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 28px rgba(25, 42, 70, 0.045);
+    line-height: 1.9;
     overflow-wrap: anywhere;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
 
-    strong {
+    &:hover {
+        border-color: color-mix(in srgb, var(--brand-solid-strong) 27%, transparent);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.5),
+            0 14px 34px rgba(25, 42, 70, 0.075);
+        transform: translateY(-1px);
+    }
+
+    [data-experience-date] {
+        display: block;
+        width: fit-content;
+        margin-bottom: 0.28rem;
+        color: var(--brand-on-background-medium);
+        font-size: 0.72em;
+        font-weight: 650;
+        letter-spacing: 0.045em;
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    [data-experience-title] {
+        display: inline-block;
+        margin: 0 0 0.18rem;
+        padding-bottom: 0.18rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--brand-solid-strong) 24%, transparent);
         color: var(--neutral-on-background-strong);
-        font-weight: 700;
+        font-size: 1.02em;
+        font-weight: 620;
+        letter-spacing: -0.025em;
+        line-height: 1.5;
+    }
+
+    strong:not([data-experience-title]) {
+        color: var(--neutral-on-background-strong);
+        font-weight: 620;
     }
 
     a {
