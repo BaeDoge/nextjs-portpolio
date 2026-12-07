@@ -1,56 +1,140 @@
 ---
-title: "KB Video Consultation System: New Features and Operations"
+title: "KB Video Consultation System — New Feature Development and Operations"
 publishedAt: "2026-05-01"
-summary: "I develop new features for and operate KB Kookmin Bank's video consultation system, its flagship channel for non-face-to-face product subscription. (In progress)"
+summary: "Developing new features for and operating a remote video-consultation channel, while also supporting operations for real-name verification and new trust-subscription video-call systems."
 images:
   - "/projects/hwasang/main.png"
-tag: "Financial AI"
+tag: "Financial AI / Video Service"
 ---
 
 <Feedback
   icon
   variant="info"
   title="In progress"
-  description="I have been developing new features and operating the system since May 2026"
+  description="I have been responsible for new feature development and operations for KB's video consultation system since May 2026."
 />
 
-## About the Service
+The KB Video Consultation System is a non-face-to-face channel that lets customers speak with a specialist over video, receive product guidance, and complete selected financial services without visiting a branch. KB Kookmin Bank's public service information lists deposits, savings, funds, discretionary ISAs, and individual retirement pension products among the services available through video consultation in KB Star Banking.
 
-The KB Video Consultation System is KB Kookmin Bank's flagship non-face-to-face product subscription system.
-Customers join a video consultation from KB Star Banking and other channels without visiting a branch. After identity verification and a product explanation, they can subscribe to products and use financial services in one session.
+## Publicly available service visuals
 
-```text
-Customer joins remotely
-    ↓
-Identity verification (ID authenticity check + face matching)
-    ↓
-Product explanation by a specialist
-    ↓
-Product subscription / financial services
-```
+<Figure
+  src="https://news.nateimg.co.kr/orgImg/ed/2026/04/17/PS26041701198.jpg"
+  alt="Press image for KB Kookmin Bank's upgraded AI-based video consultation service"
+  caption="Image accompanying KB Kookmin Bank's April 17, 2026 announcement"
+/>
+
+[Source: KB Kookmin Bank — Upgrade of the AI-based KB Video Consultation Service (Apr 17, 2026)](https://omoney.kbstar.com/quics?articleId=144201&bbsMode=view&boardId=647&page=C017648)
+
+<Figure
+  src="https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https%3A%2F%2Ft1.daumcdn.net%2Fnews%2F202512%2F03%2Fned%2F20251203085351962knlf.jpg"
+  alt="KB Kookmin Bank video consultation screen on a smartphone"
+  caption="A video consultation screen included in an Electronic Times report in December 2025"
+/>
+
+[Photo source: Electronic Times report (Dec 3, 2025)](https://v.daum.net/v/20251203085351189)
+
+<MetricRow
+  items={[
+    { value: "120,000", label: "Service users at year-end 2025" },
+    { value: "35,000", label: "New accounts at year-end 2025" }
+  ]}
+/>
+
+These figures describe the overall service and were published by KB Kookmin Bank. They are not individual performance metrics or results attributable to my work.
+
+## Related video-call systems in my operational scope
+
+My current responsibilities extend beyond one screen or feature. I also support operations for other video-call workflows that serve different financial-business purposes.
 
 <Table
   data={{
     headers: [
-      { content: "Category", key: "type" },
-      { content: "Services", key: "service" }
+      { content: "System", key: "system" },
+      { content: "Business purpose", key: "purpose" }
     ],
     rows: [
-      ["Product subscription", "Trust products, deposit account opening, and more"],
-      ["Financial services", "Account password changes, and more"]
+      [
+        "KB Video Consultation System",
+        "Remote consultation with a specialist for financial-product subscriptions and related banking services"
+      ],
+      [
+        "Real-name Verification Video Call",
+        "Customer identity and real-name verification required for remote financial services"
+      ],
+      [
+        "New Trust Subscription Video Call",
+        "Video-based guidance and confirmation during the process of opening a new trust product"
+      ]
     ]
   }}
 />
 
-According to a KB Kookmin Bank announcement in April 2026, the service had 120,000 users and 35,000 newly opened accounts as of the end of 2025.
-[Read the article](https://www.smarttoday.co.kr/ko-kr/articles/106630)
+These systems share a video-based customer interaction model, but their business purposes and transaction flows differ. I keep those operational contexts separate when reviewing issues and supporting changes.
 
-## My Responsibilities
+## Video consultation flow
 
-- New feature development
-- Service operations
-- The identity-verification flow that combines ID authenticity checks with face matching
+<Steps>
+  <Step title="Remote consultation entry">
+    A customer requests or joins a video consultation through KB Star Banking or another supported channel.
+  </Step>
+  <Step title="Consultation connection and identity checks">
+    The customer connects with a specialist and completes the identity-verification steps required for the requested transaction.
+  </Step>
+  <Step title="Product guidance">
+    The specialist reviews the customer's request and provides the necessary product explanation.
+  </Step>
+  <Step title="Subscription or banking service">
+    The requested product subscription or financial service is processed according to its business workflow.
+  </Step>
+</Steps>
 
-## To be added
+## Identity verification and customer protection
 
-The project is still in progress, so I will add detailed results as it wraps up.
+In an announcement published in April 2026, KB Kookmin Bank described an AI-based real-time face-checking process. The announced flow compares the customer's face with the photo on the identity document and combines document authenticity checks with face matching during the ID-capture process. The stated purpose is to reduce impersonation and fraud involving forged or altered identity documents.
+
+<Callout type="info" title="Scope of my contribution">
+  My responsibilities cover new feature development and operations for the video consultation service, as well as functions related to identity-verification steps that include ID authenticity checks and face matching. This does not mean that I independently developed the bank-wide AI face-recognition model or the entire fraud-prevention system.
+</Callout>
+
+## My responsibilities
+
+<Table
+  data={{
+    headers: [
+      { content: "Area", key: "area" },
+      { content: "Work", key: "work" }
+    ],
+    rows: [
+      [
+        "Feature development",
+        "Developing new functions for remote consultation and related financial-service workflows"
+      ],
+      [
+        "Service operations",
+        "Operating the video consultation, real-name verification, and new trust-subscription video-call systems"
+      ],
+      [
+        "Identity verification",
+        "Supporting functions related to ID authenticity checks and face matching"
+      ],
+      [
+        "Business-flow understanding",
+        "Reviewing customer journeys and exception paths from consultation entry to product guidance and transaction completion"
+      ]
+    ]
+  }}
+/>
+
+## Operational considerations
+
+- **Business continuity:** Keep the customer journey connected from consultation entry through completion and session closure.
+- **Identity-check accuracy:** Confirm that document checks and face matching are correctly connected to the relevant transaction flow.
+- **Exception handling:** Distinguish issues involving customer devices, networks, consultation connections, and external integrations.
+- **Service stability:** Review the impact of new changes on existing consultation and banking workflows.
+
+## References
+
+- [KB Kookmin Bank — Upgrade of the KB Video Consultation Service (Apr 17, 2026)](https://omoney.kbstar.com/quics?articleId=144201&bbsMode=view&boardId=647&page=C017648)
+- [Electronic Times — KB video consultation service report (Dec 3, 2025)](https://v.daum.net/v/20251203085351189)
+- [KB Think — About KB Video Consultation](https://kbthink.com/life/daily/kb-video-consult.html)
