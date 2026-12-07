@@ -52,11 +52,12 @@ export const aboutEn: About = {
         role: "AI Platform Engineer (Senior Associate, Customer Contact Innovation Dept.)",
         achievements: [
           <>
-            <strong>[May 2026 — Present] KB Video Consultation System — Feature Development and Operations</strong>
+            <span data-experience-date>May 2026 — Present</span>
+            <strong data-experience-title>KB Video Consultation System — Development and Operations</strong>
             <br />
             I develop new features for and operate a video-consultation channel that supports remote financial-product subscriptions and related banking services.
             <br />
-            I also support operations for the related real-name verification video-call and new trust-subscription video-call systems, and work on functions related to identity verification, including ID authenticity checks and face matching.
+            I also operate the real-name verification and new trust-subscription video-call systems, and develop service improvements based on VOC from frontline employees and customers. My work also includes functions related to identity verification, such as ID authenticity checks and face matching.
             <a
               href="https://www.bizwnews.com/news/articleView.html?idxno=134113"
               target="_blank"
@@ -67,7 +68,8 @@ export const aboutEn: About = {
             </a>
           </>,
           <>
-            <strong>[Apr 2026 — May 2026] Generative AI Agent for KB&apos;s Customer Chatbot</strong>
+            <span data-experience-date>Apr 2026 — May 2026</span>
+            <strong data-experience-title>Generative AI Agent for KB&apos;s Customer Chatbot</strong>
             <br />
             Contributed to the transition from a rule-based chatbot to a generative answer system that can respond to customer intent and context.
             <br />
@@ -82,7 +84,8 @@ export const aboutEn: About = {
             </a>
           </>,
           <>
-            <strong>[Jun 2025 — Mar 2026] AI Learning Management Platform</strong>
+            <span data-experience-date>Jun 2025 — Mar 2026</span>
+            <strong data-experience-title>AI Learning Management Platform</strong>
             <br />
             An AI learning-management platform that removed the manual work and
             duplicated effort of running multiple chatbots. An in-house project built with
@@ -90,7 +93,8 @@ export const aboutEn: About = {
             cloud, web server, AI models and analysis features.
           </>,
           <>
-            <strong>[Dec 2022 — Sep 2024] Financial AI Center — Photorealistic Avatar-based AI Financial Assistant</strong>
+            <span data-experience-date>Dec 2022 — Sep 2024</span>
+            <strong data-experience-title>Financial AI Center — Photorealistic Avatar-based AI Financial Assistant</strong>
             <br />
             EKS cluster management, cloud cost optimisation via Lambda scheduling and
             HPA, and DevOps / CI-CD pipeline construction.
