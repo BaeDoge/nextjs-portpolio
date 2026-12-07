@@ -131,17 +131,19 @@ const about: About = {
         role: "AI Platform Engineer (대리, 고객컨택혁신부)",
         achievements: [
           <>
-            <strong>[2026.05~현재] KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
+            <span data-experience-date>2026.05~현재</span>
+            <strong data-experience-title>KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
             비대면 영상상담을 통해 금융상품 가입과 관련 금융서비스를 제공하는 채널의 신규 기능 개발 및 운영을 담당합니다.
             <br />
-            실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며, 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능을 맡고 있습니다.
+            실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며, 현업 직원과 고객의 VOC를 반영한 서비스 개선 개발을 수행합니다. 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능도 담당합니다.
             <a href="https://www.bizwnews.com/news/articleView.html?idxno=134113" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--brand-on-background-medium)" }}>
               &nbsp;&nbsp;Link &rarr;
             </a>
           </>,
           <>
-            <strong>[2026.04~2026.05] KB 고객용 챗봇 생성형 AI Agent 개발</strong><br/>
+            <span data-experience-date>2026.04~2026.05</span>
+            <strong data-experience-title>KB 고객용 챗봇 생성형 AI Agent 개발</strong><br/>
             기존 rule-based 챗봇을 고객 질문의 맥락과 의도를 반영하는 생성형 답변 구조로 전환하는 프로젝트입니다.
             <br />
             Agent 개발, 상품설명서·약관 등 주제별 문서의 RAG 지식베이스 및 임베딩 구축, Agent 응답 성능평가를 담당했습니다.
@@ -151,7 +153,8 @@ const about: About = {
             </a>
           </>,
           <>
-            <strong>[2025.06~2026.03] AI 학습관리 플랫폼 개발</strong><br/>
+            <span data-experience-date>2025.06~2026.03</span>
+            <strong data-experience-title>AI 학습관리 플랫폼 개발</strong><br/>
             고객용 챗봇, 직원용 챗봇, 콜봇의 학습데이터와 운영 작업을 통합 관리해 채널별 수기 업무와 중복 관리를 줄이는 사내 플랫폼입니다.
             <br />
             개발자 1명과 진행한 자체개발 프로젝트에서 인프라·클라우드·웹서버·AI 모델·분석 기능 등 개발 대부분을 담당했습니다.
@@ -161,7 +164,8 @@ const about: About = {
             </a>
           </>,
           <>
-            <strong>[2022.12~2024.09] 금융AI센터 — 실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
+            <span data-experience-date>2022.12~2024.09</span>
+            <strong data-experience-title>금융AI센터 — 실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
             AWS EKS·Kubernetes 기반 서비스 인프라와 학습데이터, 운영 모니터링을 담당했습니다.
             <br />
             Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부망 Jira·Jenkins 기반 DevOps 및 CI/CD 파이프라인을 구축했습니다.
