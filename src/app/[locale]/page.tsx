@@ -219,7 +219,7 @@ export default async function Home() {
           SECTION 9 — 주요 프로젝트
       ══════════════════════════════════════════ */}
       <RevealFx translateY="16" fillWidth>
-        <Projects range={[1, 2]} />
+        <Projects category="professional" range={[1, 2]} />
       </RevealFx>
 
 
