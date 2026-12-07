@@ -29,17 +29,20 @@ The Work page presents these projects first, in a deliberate order, before indep
 
 ## Selected personal projects
 
+Every project not included in the professional-project list is grouped here, including university and competition projects:
+
 | Project | Description |
 | --- | --- |
 | [BAND NIGHT](https://github.com/BaeDoge/nextjs-band-concert-webpage) | Mobile-first concert invitation and audience participation platform |
 | [BUYMA Price Manager](https://github.com/BaeDoge/python-buyma-management) | Competitor price comparison and controlled price-update workflow |
 | [Baejoon](https://github.com/BaeDoge/nextjs-tech-blog) | Technical learning blog for algorithms, troubleshooting, papers, and open source |
-| [AI Illustration Studio](https://github.com/BaeDoge/python-image-generator) | Local image-generation experiments for character illustrations and multi-panel stories |
+| [AI Illustration Studio](https://github.com/BaeDoge/python-image-generator) | Local AI image-generation workflow for character illustrations and multi-panel stories |
 | [Team Calendar](https://github.com/BaeDoge/python-share-calender) | Shared team calendar, to-do, and work-document platform |
-| [Music Library](https://github.com/BaeDoge/python-youtube-audio-library-crawler) | Music catalog and duration-based background-music mixer |
 | [Knowledge Vault](https://github.com/BaeDoge/python-knowledge-store) | Searchable knowledge base using FastAPI and SQLite FTS5 |
-| [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | LLM-assisted collection and reporting of public technology news |
-| [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Curated card news revisiting material from twenty years ago |
+| [Music Library](https://github.com/BaeDoge/python-youtube-audio-library-crawler) | Music catalog and duration-based background-music mixer |
+| [Deep Learning Toothbrushing Analysis](https://baeseungho.vercel.app/en/work/embedded_software) | Embedded computer-vision project analysing brushing direction and missed areas |
+| [KB Future Finance AI Challenge](https://baeseungho.vercel.app/en/work/kb_ai_financial_competion) | Student competition project for an AI-assisted smart teller machine experience |
+| [SK AI Challenge](https://baeseungho.vercel.app/en/work/sk-ai-challenge) | Semi-supervised object detection for autonomous-driving camera images |
 
 ## Project screenshots
 
