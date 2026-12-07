@@ -34,17 +34,11 @@ export const aboutEn: About = {
     ...about.intro,
     description: (
       <>
-        I design and operate customer-facing AI services at KB Kookmin Bank using
-        Python, Kubernetes and AWS.
-        <br />
-        <br />
-        In production, I modernised an ML-based chatbot into a generative AI and RAG
-        architecture, and defined and built new workflows to streamline manual work
-        across the organisation.
-        <br />
-        <br />
-        Beyond writing code, I care most about the moment a system actually reaches
-        its users.
+        I&apos;m an <strong>AI Platform Engineer at KB Kookmin Bank</strong>, building and operating customer-facing AI services with <strong>Python, Kubernetes, and AWS</strong>.
+        <br /><br />
+        I have worked on modernising <strong>rule-based chatbots into generative AI and RAG-based services</strong>, as well as building an internal platform that brings chatbot learning and operations workflows together.
+        <br /><br />
+        I care about more than writing code. I focus on building systems that run reliably in production and work when real users need them.
       </>
     ),
   },
@@ -58,17 +52,11 @@ export const aboutEn: About = {
         role: "AI Platform Engineer (Senior Associate, Customer Contact Innovation Dept.)",
         achievements: [
           <>
-            <strong>[May 2026 — Present]</strong> KB Video Consultation System — new
-            features and operations
+            <strong>[May 2026 — Present] KB Video Consultation System — Feature Development and Operations</strong>
             <br />
-            KB&apos;s flagship non-face-to-face product subscription system. Customers
-            join remotely, go through verification and a product explanation, then
-            subscribe to products such as trust products and new deposit accounts, or
-            use financial services such as account password changes.
+            I develop new features for and operate a video-consultation channel that supports remote financial-product subscriptions and related banking services.
             <br />
-            I develop new features and operate the system, including the
-            verification flow that combines ID authenticity checks with face
-            matching.
+            I also support operations for the related real-name verification video-call and new trust-subscription video-call systems, and work on functions related to identity verification, including ID authenticity checks and face matching.
             <a
               href="https://www.bizwnews.com/news/articleView.html?idxno=134113"
               target="_blank"
@@ -79,11 +67,11 @@ export const aboutEn: About = {
             </a>
           </>,
           <>
-            <strong>[Apr 2026 — May 2026]</strong> Generative AI customer chatbot at KB
+            <strong>[Apr 2026 — May 2026] Generative AI Agent for KB&apos;s Customer Chatbot</strong>
             <br />
-            In the project to turn a rule-based chatbot into a generative one, I
-            developed the agent, built topic-based knowledge bases by embedding
-            product descriptions and terms, and evaluated the agent&apos;s performance.
+            Contributed to the transition from a rule-based chatbot to a generative answer system that can respond to customer intent and context.
+            <br />
+            My scope covered Agent development, RAG knowledge-base construction and embeddings for topic-specific documents such as product descriptions and terms, and Agent response evaluation.
             <a
               href="https://www.etnews.com/20260326000047"
               target="_blank"
@@ -94,7 +82,7 @@ export const aboutEn: About = {
             </a>
           </>,
           <>
-            <strong>[Jun 2025 — Mar 2026]</strong> Internal productivity platform
+            <strong>[Jun 2025 — Mar 2026] AI Learning Management Platform</strong>
             <br />
             An AI learning-management platform that removed the manual work and
             duplicated effort of running multiple chatbots. An in-house project built with
@@ -102,8 +90,7 @@ export const aboutEn: About = {
             cloud, web server, AI models and analysis features.
           </>,
           <>
-            <strong>[Dec 2022 — Sep 2024]</strong> Financial AI Center — photorealistic
-            avatar-based AI financial assistant
+            <strong>[Dec 2022 — Sep 2024] Financial AI Center — Photorealistic Avatar-based AI Financial Assistant</strong>
             <br />
             EKS cluster management, cloud cost optimisation via Lambda scheduling and
             HPA, and DevOps / CI-CD pipeline construction.
