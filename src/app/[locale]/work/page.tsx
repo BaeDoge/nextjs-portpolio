@@ -1,4 +1,5 @@
 import { getLocale } from "next-intl/server";
+import { Text } from "@once-ui-system/core";
 import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
@@ -21,7 +22,10 @@ export async function generateMetadata() {
   );
 }
 
-export default function Work() {
+export default async function Work() {
+  const locale = await getLocale();
+  const isEn = locale === "en";
+
   return (
     <Column maxWidth="m" paddingTop="24">
       <Schema
@@ -40,7 +44,32 @@ export default function Work() {
       <Heading marginBottom="l" variant="heading-strong-xl" align="center">
         {work.title}
       </Heading>
-      <Projects />
+      <Column fillWidth gap="l">
+        <Column gap="xs" paddingX="l">
+          <Heading as="h2" variant="heading-strong-xl">
+            {isEn ? "Professional Projects" : "실무 프로젝트"}
+          </Heading>
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {isEn
+              ? "Selected projects delivered as part of my professional engineering work."
+              : "실제 서비스 개발과 운영 과정에서 담당한 프로젝트입니다."}
+          </Text>
+        </Column>
+        <Projects category="professional" />
+      </Column>
+      <Column fillWidth gap="l" marginTop="32">
+        <Column gap="xs" paddingX="l">
+          <Heading as="h2" variant="heading-strong-xl">
+            {isEn ? "Personal Projects" : "개인 프로젝트"}
+          </Heading>
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {isEn
+              ? "Independent projects exploring product ideas, automation, and applied engineering."
+              : "개인적인 관심과 문제 해결을 바탕으로 기획하고 개발한 프로젝트입니다."}
+          </Text>
+        </Column>
+        <Projects category="personal" />
+      </Column>
     </Column>
   );
 }
