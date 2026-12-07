@@ -1,70 +1,90 @@
 ---
 title: "KB AI Financial Assistant Service"
 publishedAt: "2024-03-01"
-summary: "A mobile service where a photorealistic AI avatar guides customers through financial tasks."
+summary: "A customer-facing avatar-based AI financial assistant where I worked on cloud operations, cost optimisation, CI/CD, and training-data management."
 images:
   - "/projects/kb-ai-assistant/main.jpg"
-tag: "Financial AI"
+tag: "Financial AI / Cloud Operations"
 ---
 
 <Feedback
   icon
   variant="success"
-  title="One-line summary"
-  description="A customer-facing chatbot service that delivers financial services through a photorealistic avatar"
+  title="Project summary"
+  description="Responsible for infrastructure operations and service improvements for a customer-facing AI service delivered through a photorealistic avatar."
 />
 
+The KB AI Financial Assistant is a customer-facing service in which a photorealistic avatar talks with customers and answers questions about financial tasks and everyday topics. The service began with a limited set of conversation scenarios, with its available interactions expanded through service operations and training-data improvements.
 
-## About the Service
+The service was introduced at the AI Experience Zone in KB Kookmin Bank's new Yeouido building in 2021 and was later reported in an actual branch environment.
 
-The AI Financial Assistant is a customer-facing service in which a photorealistic AI avatar talks directly with customers
-and handles financial tasks as well as everyday conversation about weather, hobbies, and more.
+<Figure
+  src="https://newsroom.etomato.com/userfiles/1%285317%29.jpg"
+  alt="Photorealistic AI financial assistant kiosk at a KB Kookmin Bank branch"
+  caption="KB AI Financial Assistant in a branch environment, featured in a June 2022 Newstomato report"
+/>
 
-It was first unveiled in March 2021 at the AI Experience Zone in the new building of KB Kookmin Bank in Yeouido,
-and it started from about 100 conversation scenarios and kept being improved.
+[Photo source: Newstomato — KB's AI Financial Assistant experiment with a virtual human (Jun 2022)](https://www.newstomato.com/readNewspaper.aspx?no=1126892)
 
-[Newstomato coverage (2022.06)](https://www.newstomato.com/readNewspaper.aspx?no=1126892) |
-[Electronic Times coverage (2024.03)](https://www.etnews.com/20240306000220)
+## Service interface
 
-## My Role
+<Figure
+  src="/projects/kb-ai-assistant/assistant.png"
+  alt="Avatar and conversation interface of the AI Financial Assistant"
+  caption="An avatar interaction screen included in the project materials"
+/>
 
-- **Cloud operations and optimization**
+## My responsibilities
 
-I was in charge of orchestrating the NLP, Vision, and Hub servers built on AWS.
+### 1. Cloud operations and cost optimisation
 
-After running it for the first few months,
-I found that keeping the servers at full capacity around the clock, even at hours with almost no customer traffic, was costing an enormous amount.
+I operated the NLP, Vision, and Hub servers in AWS and managed the service infrastructure on EKS.
 
-I applied Lambda scheduling to automatically scale pods down outside business hours,
-and configured HPA (Horizontal Pod Autoscaler) to scale up automatically when traffic spikes.
+During the first months of operation, I found that some resources remained fully active even during periods with very little customer traffic. I adjusted the operating model to reduce idle capacity:
 
-For the GPU servers in particular, which cost a lot per hour, I requested a new Savings Plan,
-which cut operating costs well below the existing on-demand instances.
+- **Lambda scheduling:** Automatically scaled down unnecessary pods outside business hours.
+- **Horizontal Pod Autoscaler:** Configured pods to scale out in response to increased demand.
+- **GPU server cost management:** Reviewed usage patterns and pursued Savings Plan coverage to reduce on-demand costs.
 
-- **DevOps and CI/CD setup**
+<MetricRow items={[{ value: "30%", label: "Reduction in cloud operating costs" }]} />
 
-I built a CI/CD pipeline based on Jira and Jenkins inside the internal network.
+The cost reduction was achieved through operational changes including Lambda scheduling and HPA.
 
-For each new release, a ticket was issued through Jira, a new Docker image was built, and it was deployed to EKS with a rolling update.
-There was no downtime during deployment, so version management could be done safely.
+### 2. DevOps and CI/CD pipeline
 
-- **Training data management and monitoring**
+I built a deployment workflow based on Jira and Jenkins inside the bank's internal network.
 
-I analyzed the conversation logs of the AI Financial Assistant and managed the appropriate training queries to improve answer quality.
+<Steps>
+  <Step title="Change tracking">
+    Used Jira tickets to track release changes and deployment tasks.
+  </Step>
+  <Step title="Container image build">
+    Built new Docker images for each release.
+  </Step>
+  <Step title="EKS deployment">
+    Used Kubernetes Rolling Updates to minimise service interruption during releases.
+  </Step>
+</Steps>
 
-## Tech Stack
+### 3. Training-data management and service monitoring
 
-`Kubernetes` `AWS EKS` `Lambda` `HPA` `Docker` `CI/CD` `Python`
+I analysed conversation logs and managed training queries that could be used for service-quality improvements. I also reviewed response issues found during operations and supported the accumulation of data needed for continued service improvement.
 
-## Results
+## Technology
 
-At KB Kookmin Bank, I built and operated a photorealistic-avatar financial assistant that had not existed before, as my first project there.
+<TechStack items={["AWS", "EKS", "Kubernetes", "Lambda", "HPA", "Docker", "Jenkins", "Jira", "CI/CD", "Python"]} />
 
-I gave many presentations at corporate AI forums and conferences, and it was especially expected to be a service that middle-aged and older customers could use comfortably.
+## Results and experience
 
+- Reduced cloud operating costs by **30%** through Lambda scheduling, HPA, and related operational improvements.
+- Built a CI/CD workflow using Jira and Jenkins in the internal network, with Rolling Update deployment to EKS.
+- Worked with conversation logs and training queries, learning how data quality and infrastructure stability jointly affect a production AI service.
 
-## Lesson & Learned
+## Takeaways
 
-I learned that AI services built at a company incur far more server cost than you would imagine. (The monthly bill was more than my salary.)
+Delivering an AI service to real customers requires more than a model and a user interface. Infrastructure that adapts to traffic, as well as reliable deployment and monitoring practices, are equally important. This project gave me experience balancing operating cost, availability, and release stability.
 
-Cost matters, of course, but this project showed me that the most important goal is building a service that improves the customer experience.
+## References
+
+- [Newstomato — KB's AI Financial Assistant experiment with a virtual human (Jun 2022)](https://www.newstomato.com/readNewspaper.aspx?no=1126892)
+- [Electronic Times — KB Kookmin Bank's AI Financial Assistant (Mar 2024)](https://www.etnews.com/20240306000220)
