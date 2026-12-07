@@ -230,8 +230,10 @@ export default async function About() {
           </Column>
 
           {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
-              {about.intro.description}
+            <Column className={styles.introCopy} fillWidth gap="m" marginBottom="xl">
+              <Text variant="body-default-l" style={{ lineHeight: 1.9 }}>
+                {about.intro.description}
+              </Text>
             </Column>
           )}
 
@@ -259,6 +261,7 @@ export default async function About() {
                         (achievement: React.ReactNode, index: number) => (
                           <Text
                             as="li"
+                            className={styles.experienceItem}
                             variant="body-default-m"
                             key={`${experience.company}-${index}`}
                           >
@@ -306,7 +309,11 @@ export default async function About() {
                     <Text id={institution.name} variant="heading-strong-l">
                       {institution.name}
                     </Text>
-                    <Text as="ul" gap="12" variant="heading-default-xs" onBackground="neutral-weak">
+                    <Text
+                      variant="body-default-m"
+                      onBackground="neutral-weak"
+                      style={{ lineHeight: 1.85 }}
+                    >
                       {institution.description}
                     </Text>
                   </Column>
@@ -331,7 +338,11 @@ export default async function About() {
                     <Text id={skill.title} variant="heading-strong-l">
                       {skill.title}
                     </Text>
-                    <Text as="ul" gap="12" variant="body-default-m" onBackground="neutral-weak">
+                    <Text
+                      variant="body-default-m"
+                      onBackground="neutral-weak"
+                      style={{ lineHeight: 1.85 }}
+                    >
                       {skill.description}
                     </Text>
                     {skill.tags && skill.tags.length > 0 && (
@@ -457,7 +468,7 @@ export default async function About() {
                   <Text variant="body-strong-s" style={{ minWidth: 80 }} onBackground="neutral-weak">
                     {row.area}
                   </Text>
-                  <Flex gap="s">
+                  <Flex gap="s" wrap>
                     {row.items.map((item) => (
                       <Badge key={item}>{item}</Badge>
                     ))}
