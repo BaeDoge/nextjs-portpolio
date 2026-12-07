@@ -2,15 +2,18 @@
 // 모션 줄이기 설정이면 흐르지 않고 가로로 직접 스크롤합니다.
 import { getLocale } from "next-intl/server";
 import { getPostsByLocale } from "@/utils/utils";
+import { sortProjectsByPriority } from "@/resources/project-categories";
 
 export default async function ProjectReel() {
   const locale = await getLocale();
   const isEn = locale === "en";
   const prefix = isEn ? "/en" : "";
 
-  const projects = getPostsByLocale("work", locale)
-    .filter((p) => /\.(jpe?g|png|webp)$/i.test(p.metadata.images?.[0] ?? ""))
-    .sort((a, b) => new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime());
+  const projects = sortProjectsByPriority(
+    getPostsByLocale("work", locale).filter((p) =>
+      /\.(jpe?g|png|webp)$/i.test(p.metadata.images?.[0] ?? ""),
+    ),
+  );
 
   if (projects.length < 3) return null;
 
