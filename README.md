@@ -41,6 +41,10 @@ The Work page presents these projects first, in a deliberate order, before indep
 | [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | LLM-assisted collection and reporting of public technology news |
 | [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Curated card news revisiting material from twenty years ago |
 
+## Project screenshots
+
+See [the project screenshot checklist](docs/PROJECT_SCREENSHOT_GUIDE.md) for the recommended genuine UI captures and repository paths. Screenshots will be added after capturing each running application with safe demo data.
+
 ## Technology
 
 - **Frontend:** Next.js 16, React 19, TypeScript, Once UI
