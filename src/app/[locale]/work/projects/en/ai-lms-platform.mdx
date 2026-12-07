@@ -1,126 +1,144 @@
 ---
 title: "AI Learning Management Platform"
 publishedAt: "2026-04-01"
-summary: "An in-house AI platform that centralizes the training data of KB Kookmin Bank's chatbots and callbots and cut operations staffing by half."
+summary: "Built an internal AI platform that centralises training data and operations across customer chatbots, employee chatbots, and callbots, with query analysis and operational insights."
 images:
   - "/projects/kb-lms/main.jpg"
-tag: "Enterprise AI"
+tag: "Enterprise AI / Data Platform"
 ---
 
 <Feedback
   icon
   variant="success"
-  title="One-line summary"
-  description="A project to build an integrated platform that analyzes training and log data from multiple channels and provides insights"
+  title="Project summary"
+  description="An internal AI management platform that consolidates training data and operations across multiple customer-contact channels and provides query analytics"
 />
 
-When I moved from the Financial AI Center to the Customer Contact Innovation Department and was getting up to speed on the new team's work,
-I found that a great many unit tasks were fragmented and managed by hand.
+## Background
 
-Our department runs several bot engines for customers and employees
-(mainly the customer chatbot, the callbot, and the employee chatbot).
-Each channel had its own owner and its own solution,
-and each kept training data and management ledgers separately in Excel on local storage.
+Multiple customer-contact channels—including the customer chatbot, employee chatbot, and callbot—were managed through separate engines and operating procedures. Training data and answer-management records were also scattered across channel-specific files and spreadsheets.
 
-As a result, the same question could get different answers depending on the channel,
-and whenever a new product launched, the owner of every channel had to update their own data, which was an awkward way to work.
+This made it difficult to maintain consistent answers to the same question across channels. When a new product launched or an answer changed, each channel owner had to repeat the same update manually.
 
+I worked on an integrated platform to centralise training data and operational information and analyse conversations across channels.
 
+<Compare>
+  <ComparePanel title="Previous operating model" tone="neutral">
+    - Training data and management files separated by channel
+    - Repeated manual updates for new products and answer changes
+    - Limited visibility into differences in answers to the same query
+    - No unified view of change history and operating status
+  </ComparePanel>
+  <ComparePanel title="Integrated platform" tone="good">
+    - Training data and operational information organised around shared standards
+    - Unified data lookup and management across channels
+    - Embedding-based query analysis and visualisation
+    - Change history and operational information in one place
+  </ComparePanel>
+</Compare>
 
-<Feedback
-  icon
-  variant="warning"
-  title="Problems found"
-  description="Silos between channels caused inconsistent answers to the same query. Change history could not be traced. Launching a new product required repeated manual work across channels."
+## My role and contribution
+
+This was an in-house project built by a two-person development team. I was responsible for most of the development work, spanning infrastructure and cloud environments, web services, data processing, AI models, and analytics features.
+
+<MetricRow
+  items={[
+    { value: "2", label: "Developers on the project" },
+    { value: "~50%", label: "Reduction in operations staffing" },
+    { value: "1M+", label: "Customer records on high-volume days" }
+  ]}
 />
 
-## Development Process
+<Callout type="info" title="How to read these figures">
+  The reduction in operations staffing and the data volume describe the overall project context and outcome. They are not individual-only performance metrics or average daily traffic.
+</Callout>
 
-I started with a simple single-page Flask dashboard,
-but requirements piled up as the business owners began using it.
-Things like "I want query statistics by time of day" and "group similar questions together."
+## What I built
 
-So I fine-tuned an embedding model myself with PEFT for sentence similarity analysis and set up a separate inference server,
-and I redesigned the frontend from scratch as a **FastAPI + HTMX + JavaScript MPA**, a template-based structure
-that makes it light and fast to build multiple pages.
+### 1. Unified data model and processing
 
-## Tech Stack
+I designed the data model and processing flow to handle training data and conversation logs that had previously been stored in different formats across channels.
 
-<Table
-  data={{
-    headers: [
-      { content: "Area", key: "area" },
-      { content: "Technology", key: "tech" },
-      { content: "Role", key: "role" }
-    ],
-    rows: [
-      ["Backend", "FastAPI (Python)", "REST API and business logic"],
-      ["Frontend", "HTMX + JavaScript", "MPA-style web UI"],
-      ["Database", "MySQL, Redis", "Stores training data and conversation logs"],
-      ["AI", "Embedding model + AI Agent", "Query clustering and similarity analysis"],
-      ["Infra", "AWS EKS + Kubernetes + Docker", "Container orchestration"],
-      ["Network", "NLB (Inbound) / Transit Gateway (Outbound)", "Communication inside and outside the bank network"]
-    ]
-  }}
-/>
+- ETL and normalisation of channel-specific source data
+- Unified ontology and data-model design
+- MySQL storage for training data and conversation logs
+- Redis for caching and temporary task data
 
-## System Architecture
+### 2. Embedding-based query analysis
+
+Rather than requiring operators to inspect large volumes of conversations manually, I developed sentence-embedding analysis to help identify similar and recurring queries.
+
+The initial implementation was a single-page Flask dashboard. As operational requirements grew, I fine-tuned an embedding model using PEFT for sentence similarity and set up a separate inference server.
+
+### 3. Operations UI and APIs
+
+To make the application easier to extend as requirements grew, I redesigned the original single-page interface as a **FastAPI + HTMX + JavaScript multi-page application (MPA)**.
+
+- REST APIs and backend business logic
+- HTMX-based multi-page operations UI
+- Tabulator for tabular data review and management
+- Plotly for statistics and analytics visualisation
+
+## System overview
 
 ```text
-Operator's browser (HTMX + JS)
+Operations team
     ↓
-Internal network Region Proxy
+Web interface (HTMX / JavaScript)
     ↓
-AWS EKS (Kubernetes Deployment)
+FastAPI REST API
+    ├── Training data and conversation logs
+    │     ├── MySQL
+    │     └── Redis
+    │
+    ├── ETL and data normalisation
+    │
+    └── Embedding inference
+          └── Similar-query analysis
     ↓
-FastAPI backend
-    ├── MySQL (training data / conversation logs)
-    ├── Redis (in-memory cache, temporary task storage)
-    └── Embedding model (query similarity analysis)
+Operations dashboard and analytics
 ```
 
-Because of the bank's network, configuring communication between the raw data in other AWS accounts and this project's data was quite tricky.
-Coordinating firewall openings, security groups, and load balancer setup with the infrastructure team took longer than I expected.
+Detailed internal network paths and infrastructure access configurations are intentionally omitted from this public case study. The diagram focuses on the service roles and data flow.
 
-## Key Features
+## Key features
 
 <AccordionGroup
   items={[
     {
-      title: "Integrated monitoring dashboard",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">See the conversation status of every channel (customer chatbot, employee chatbot, callbot) on one screen. Query volume by time of day, frequent question types, and unanswered queries are monitored in real time.</Text>
+      title: "Integrated operations dashboard",
+      content: <Text variant="body-default-s" onBackground="neutral-weak">Provides a unified view of conversations and training-data operations across customer chatbots, employee chatbots, and callbots.</Text>
     },
     {
       title: "Automatic clustering of similar queries",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Similar queries are grouped automatically based on embeddings. The system detects duplicates and inconsistencies first, so owners no longer have to hunt for them one by one.</Text>
+      content: <Text variant="body-default-s" onBackground="neutral-weak">Uses sentence embeddings to group semantically similar questions and helps operators identify recurring inquiries and response inconsistencies across channels.</Text>
     },
     {
-      title: "Automatic change history",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Who edited which answer and when is recorded automatically. With version control in place, there is now a rollback point whenever a problem occurs.</Text>
+      title: "Change-history management",
+      content: <Text variant="body-default-s" onBackground="neutral-weak">Records changes to answers and training data so operators can trace updates and review differences over time.</Text>
+    },
+    {
+      title: "Statistics and data visualisation",
+      content: <Text variant="body-default-s" onBackground="neutral-weak">Analyses operational data such as query volume by time, frequent inquiry types, and unanswered queries to help identify areas for improvement.</Text>
     }
   ]}
 />
 
 ## Results
 
-<Table
-  data={{
-    headers: [
-      { content: "Item", key: "item" },
-      { content: "Change", key: "change" }
-    ],
-    rows: [
-      ["Operations staffing", "Reduced by 50% compared with before"],
-      ["Speed of applying changes", "A new product launch can be reflected in all channels at once"],
-      ["Data consistency", "Channel silos removed, centralized version control"]
-    ]
-  }}
-/>
+| Area | Improvement |
+| --- | --- |
+| Operations | Approximately 50% reduction in operations staffing compared with the previous model |
+| Data management | Channel-specific data managed under shared standards |
+| Product and answer updates | Less repeated work and traceable change history |
+| Operational analysis | Similar queries and recurring inquiries reviewed with data |
 
-The owners responded positively after it was built. The comment I remember most is "So we don't have to use Excel anymore?"
+## Technology
 
+<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "MySQL", "Redis", "AWS EKS", "Kubernetes", "Docker", "ETL", "Embeddings", "PEFT", "Tabulator", "Plotly"]} />
 
-## Lesson & Learned
-I got to listen to what the business teams needed, build the analysis features myself, and go through everything from web server development to deploying on cloud services.
+## What I learned
 
-In particular, handling customer data that sometimes exceeded a million records a day, and standardizing the many channel-specific tables with different schemas into one unified standard, was hard but valuable work.
+The main challenge was not simply bringing information into one screen. It was standardising data produced by different channels and solutions, then connecting it to analytics that operators could use in their daily work.
+
+Working with customer data volumes that could exceed one million records on high-volume days, I standardised channel-specific schemas and connected data processing, embedding inference, the operations interface, and cloud infrastructure into one service.
