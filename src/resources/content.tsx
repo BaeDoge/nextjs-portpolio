@@ -118,7 +118,7 @@ const about: About = {
           <br />
           I focus on production systems that work reliably and serve real users.
         </span>
-      </>,
+      </>
     ),
   },
   work: {
