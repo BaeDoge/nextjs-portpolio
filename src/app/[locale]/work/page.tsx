@@ -1,6 +1,5 @@
 import { getLocale } from "next-intl/server";
-import { Text } from "@once-ui-system/core";
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
 import { PAGE_DESCRIPTIONS, withAlternates } from "@/utils/seo";
