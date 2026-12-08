@@ -60,7 +60,7 @@ const home: Home = {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">AI & Cloud Backend Engineer</strong>{" "}
+        <strong className="ml-4">AI Platform Engineer</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
           KB Kookmin Bank
@@ -96,14 +96,11 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        <strong>KB국민은행 고객컨택혁신부</strong>에서{" "}
-        <strong>Python, Kubernetes, AWS</strong>를 활용해 대고객 AI 서비스를 설계하고 운영하고 있습니다.
+        <strong>KB국민은행 고객컨택혁신부</strong>에서 Python 기반의 챗봇·콜봇과 비대면 금융 AI 서비스를 개발하고 운영하고 있습니다.
         <br /><br />
-        <strong>ML 기반 챗봇을 생성형 AI·RAG 구조로 고도화</strong>하는 프로젝트와,
-        여러 상담 채널의 학습·운영 업무를 통합하는 플랫폼 개발을 경험했습니다.
+        고객용·직원용 챗봇과 콜봇의 학습 데이터 및 운영 정보를 통합하는 AI 학습관리 플랫폼을 개발했습니다. 공통 온톨로지 구조와 질의 분석 기능을 설계했고, 생성형 챗봇 전환 이후에는 Ragas 기반 답변 평가 기능을 추가해 기존 ML 챗봇과 생성형 챗봇의 응답을 함께 검증할 수 있도록 했습니다.
         <br /><br />
-        서비스는 코드를 작성하는 데서 끝나지 않는다고 생각합니다.
-        <strong> 실제 운영 환경에서 안정적으로 동작하고, 사용자가 필요한 순간에 제대로 쓰이는 시스템</strong>을 만드는 데 관심이 있습니다.
+        금융 문서 처리에 기존 파서가 가진 한계를 개선하기 위해 Qwen3-VL 기반 파서를 개발하고, PDF 처리와 프롬프트, 후처리 및 검증 과정을 구성해 5천 건이 넘는 문서의 지식베이스 구축을 지원했습니다. 현재는 KB 화상상담시스템과 관련 영상통화 인증 업무의 개발 및 운영을 맡고 있습니다.
         <br /><br />
         <span style={{
           display: "block",
@@ -114,9 +111,7 @@ const about: About = {
           lineHeight: 1.8,
           color: "var(--neutral-on-background-weak)"
         }}>
-          I&apos;m an AI Platform Engineer at KB Kookmin Bank, building and operating AI services with Python, Kubernetes, and AWS.
-          <br />
-          I focus on production systems that work reliably and serve real users.
+          I&apos;m an AI Platform Engineer at KB Kookmin Bank. My work includes chatbot operations, AI evaluation, document parsing, and video-consultation services.
         </span>
       </>
     ),
@@ -133,9 +128,9 @@ const about: About = {
           <>
             <span data-experience-date>2026.05~현재</span>
             <strong data-experience-title>KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
-            비대면 영상상담을 통해 금융상품 가입과 관련 금융서비스를 제공하는 채널의 신규 기능 개발 및 운영을 담당합니다.
+            프로젝트 팀 6~10명 규모로, 비대면 영상상담을 통한 금융상품 가입과 관련 금융서비스 제공 채널의 신규 기능 개발 및 운영을 담당합니다.
             <br />
-            실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며, 현업 직원과 고객의 VOC를 반영한 서비스 개선 개발을 수행합니다. 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능도 담당합니다.
+            실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며, 현업 직원과 고객의 VOC를 반영한 서비스 개선을 수행합니다. 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능도 담당합니다.
             <a href="https://www.bizwnews.com/news/articleView.html?idxno=134113" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--brand-on-background-medium)" }}>
               &nbsp;&nbsp;Link &rarr;
@@ -146,7 +141,7 @@ const about: About = {
             <strong data-experience-title>KB 고객용 챗봇 생성형 AI Agent 개발</strong><br/>
             기존 rule-based 챗봇을 고객 질문의 맥락과 의도를 반영하는 생성형 답변 구조로 전환하는 프로젝트입니다.
             <br />
-            Agent 개발, 상품설명서·약관 등 주제별 문서의 RAG 지식베이스 및 임베딩 구축, Agent 응답 성능평가를 담당했습니다.
+            프로젝트 팀 11~20명 규모로, Agent 개발과 상품설명서·약관 등 주제별 문서의 RAG 지식베이스 및 임베딩 구축, Agent 응답 성능평가를 담당했습니다. 금융 문서 파서의 한계를 개선하기 위해 Qwen3-VL 기반 파서를 개발하고 5천 건이 넘는 문서의 지식베이스 구축을 지원했습니다.
             <a href="https://www.etnews.com/20260326000047" target="_blank" rel="noopener noreferrer"
               style={{ color: "var(--brand-on-background-medium)" }}>
               &nbsp;&nbsp;Link &rarr;
@@ -157,7 +152,7 @@ const about: About = {
             <strong data-experience-title>AI 학습관리 플랫폼 개발</strong><br/>
             고객용 챗봇, 직원용 챗봇, 콜봇의 학습데이터와 운영 작업을 통합 관리해 채널별 수기 업무와 중복 관리를 줄이는 사내 플랫폼입니다.
             <br />
-            개발자 1명과 진행한 자체개발 프로젝트에서 인프라·클라우드·웹서버·AI 모델·분석 기능 등 개발 대부분을 담당했습니다.
+            후배 개발자 1명과 함께한 2인 개발 프로젝트로, 인프라·클라우드·웹서버·AI 모델·분석 기능 등 개발 대부분을 담당했습니다. 여러 채널의 데이터를 연결하는 공통 온톨로지 구조와 질의 유형·급증 질의·Fallback 분석 기능을 구현했습니다. 생성형 챗봇 전환 이후에는 Ragas 기반 평가 기능을 추가해 기존 ML 챗봇과 생성형 챗봇의 응답을 함께 검증할 수 있도록 했으며, 현업 사용자 5명이 활용하고 있습니다.
             <a href="https://www.etnews.com/20250914000047" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--brand-on-background-medium)" }}>
               &nbsp;&nbsp;Link &rarr;
@@ -166,7 +161,7 @@ const about: About = {
           <>
             <span data-experience-date>2022.12~2024.09</span>
             <strong data-experience-title>금융AI센터 — 실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
-            AWS EKS·Kubernetes 기반 서비스 인프라와 학습데이터, 운영 모니터링을 담당했습니다.
+            프로젝트 팀 11~20명 규모로, NLP·Vision·Hub 서버의 개발과 유지보수, AWS EKS·Kubernetes 기반 인프라 및 학습데이터 운영을 담당했습니다.
             <br />
             Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부망 Jira·Jenkins 기반 DevOps 및 CI/CD 파이프라인을 구축했습니다.
             <a href="https://www.etnews.com/20240306000220" target="_blank" rel="noopener noreferrer"
