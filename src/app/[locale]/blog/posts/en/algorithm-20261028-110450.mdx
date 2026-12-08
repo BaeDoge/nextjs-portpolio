@@ -1,0 +1,63 @@
+---
+title: "[Coding Test] Sum of Continuous Subarray"
+publishedAt: "2026-12-08"
+summary: "A hash map-based algorithm to determine if a continuous subarray sums to a multiple of k."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given an integer array `nums` and an integer `k`, return `true` if there exists a **continuous subarray** of length at least 2 whose elements sum up to a **multiple of k**, otherwise return `false`. A continuous subarray consists of consecutive elements in the array, and 0 is always considered a multiple of `k`.
+
+## Approach
+
+To efficiently calculate subarray sums, we use a `prefix_sum`. Let `S[j]` be the cumulative sum up to index `j`, and `S[i]` be the cumulative sum up to index `i`. The sum of the subarray `nums[i+1...j]` is `S[j] - S[i]`. For this value to be a multiple of `k`, it must satisfy `S[j] - S[i] = n * k`, which implies `S[j] % k == S[i] % k` in modular arithmetic.
+
+Therefore, we store the remainder of the cumulative sum divided by `k` in a hash map for each index. The condition is satisfied if an index with the same remainder exists previously and the distance between them is at least 2 (i.e., the subarray length is at least 2).
+
+## Solution
+
+As we compute the cumulative sum, we store the remainder when divided by `k` in a hash map. The map's key is the remainder, and the value is the first index where that remainder occurred. Initializing the map with a cumulative sum of 0 at index -1 naturally handles cases where a multiple of `k` starts from the beginning of the array.
+
+```python
+class Solution:
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
+        # prefix_sum % k가 처음 등장한 인덱스를 저장하는 해시맵
+        # 초기 상태: 누적합 0은 인덱스 -1에서 발생한다고 가정
+        prefix_sum_map = {0: -1}
+        current_sum = 0
+        
+        for i, num in enumerate(nums):
+            current_sum += num
+            remainder = current_sum % k
+            
+            if remainder in prefix_sum_map:
+                # 이전에 같은 나머지를 가진 인덱스가 있고, 그 인덱스와 현재 인덱스의 차이가 2 이상이면
+                # 부분배열의 길이가 2 이상이 된다.
+                if i - prefix_sum_map[remainder] >= 2:
+                    return True
+            else:
+                # 해당 나머지가 처음 등장하면 인덱스를 저장
+                prefix_sum_map[remainder] = i
+                
+        return False
+```
+
+Time complexity: $O(N)$, as we traverse the array once and hash map lookups take constant time.
+Space complexity: $O(\min(N, k))$, since the maximum number of stored remainders is $k$ and the number of indices is $N$.
+
+## Alternative Approaches
+
+A Brute Force approach can be used. It checks all possible start and end points of subarrays, calculates their sums, and verifies if they are multiples of `k`. This results in a time complexity of $O(N^2)$, which causes a timeout under the constraint ($N \le 10^5$).
+
+Additionally, the special case where `k` is 0 must be handled separately. Given the constraint `k >= 1`, modulo operations are always valid here. However, if `k=0` were allowed, we would need to change the logic to check if the subarray sum is exactly 0 to avoid division by zero errors.
+
+## Additional Notes
+
+This problem is closely related to the Pigeonhole Principle. If the array length exceeds `k`, there are $k$ possible remainders for the cumulative sums (from $0$ to $k-1$). By the Pigeonhole Principle, at least two indices must share the same remainder. However, since we must verify that the distance between these indices is at least 2, the Pigeonhole Principle alone does not guarantee a valid subarray length of 2 or more.
+
+Furthermore, Python's modulo operator always returns a non-negative result for negative operands, ensuring consistent behavior even if `k` is negative or the array contains negative elements. However, since the constraint specifies `nums[i] >= 0`, this does not need to be considered here.
+
+## Sources
+
+- LeetCode: [LeetCode 523 - Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/)
