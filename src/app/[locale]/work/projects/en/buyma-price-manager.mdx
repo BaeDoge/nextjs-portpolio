@@ -109,15 +109,10 @@ delta is the amount to undercut the lowest competitor price. max_change is the m
 
 ## Reliability and Verification
 
-<CalloutBox type="warning">
-  Automated tests use mocked HTTP responses and Google Sheets objects. Passing the test suite does not guarantee that an update will succeed against a live BUYMA account. Credentials, API permissions, listing status, and external service responses must still be checked in the operating environment.
-</CalloutBox>
+The automated test suite uses mocked HTTP responses and Google Sheets objects to verify price calculations, update eligibility, and error handling.
 
 Time-sale listings can be excluded according to configuration. The scheduler also avoids forcing an execution when additional authentication or an external service issue interrupts the process, and records the outcome for review.
 
-## AI-assisted Development and My Contribution
-
-I used AI tools to refine pricing rules, identify edge cases, and improve the API integration and test scenarios. I made the decisions about the pricing policy and operating workflow. Cases such as listings already at the lowest price, invalid target prices, reductions above the configured limit, and time-sale products were explicitly separated and covered by tests.
 
 ## Takeaways
 
