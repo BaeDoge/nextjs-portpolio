@@ -1,0 +1,79 @@
+---
+title: "[Coding Test] Kth Missing Positive Number"
+publishedAt: "2026-12-08"
+summary: "Solves the problem of finding the kth missing positive number in a sorted array of positive integers using binary search and linear scan approaches."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given a sorted array of strictly increasing positive integers and an integer k, return the kth positive integer that is missing from this array. The length of the array is at most 1000, and both the elements and k are positive integers no greater than 1000. The follow-up asks whether it can be solved in less than O(n) time complexity.
+
+## Approach
+
+At each index `i` in the array, the number of missing positive integers less than `arr[i]` can be calculated as `arr[i] - (i + 1)`. Leveraging this property allows us to quickly locate the kth missing number using **binary search**. If the count of missing numbers is less than k, we narrow the search range to the right; if it is greater than or equal to k, we narrow it to the left. After the search ends, `left` points to the first index where at least k numbers are missing, allowing us to directly compute the answer as **left + k**.
+
+<StatGrid>
+  <Stat value="O(log n)" label="Time Complexity" detail="Binary Search"></Stat>
+  <Stat value="O(1)" label="Space Complexity" detail="Additional Variables"></Stat>
+</StatGrid>
+
+## Solution
+
+Implementation that finds the kth missing positive integer by leveraging the properties of binary search.
+
+```python
+class Solution:
+    def findKthPositive(self, arr: list[int], k: int) -> int:
+        left, right = 0, len(arr) - 1
+        
+        while left <= right:
+            mid = (left + right) // 2
+            missing_count = arr[mid] - (mid + 1)
+            
+            if missing_count < k:
+                left = mid + 1
+            else:
+                right = mid - 1
+                
+        return left + k
+```
+
+<Callout type="tip" title="Understanding the Calculation Formula">
+When the search ends, `left` points to the first position where at least k numbers are missing. Considering the missing numbers up to `arr[left-1]`, the expression becomes `arr[left-1] + (k - (arr[left-1] - left))`, which simplifies to **left + k**. This formula holds true even when `left` is 0 or reaches the end of the array.
+</Callout>
+
+Time Complexity: O(log n)
+Space Complexity: O(1)
+
+## Alternative Approaches
+
+This approach iterates through the array and directly counts the missing numbers. Instead of tracking the current positive integer to check, it calculates the number of missing values based solely on the difference between array elements and their indices to locate the kth missing number.
+
+```python
+class Solution:
+    def findKthPositive(self, arr: list[int], k: int) -> int:
+        missing = 0
+        for num in arr:
+            if num - missing - 1 >= k:
+                return missing + k
+            missing += 1
+        return missing + k
+```
+
+<Compare>
+  <ComparePanel title="Binary Search" tone="good">
+    Achieves O(log n) time complexity relative to the array length n. It maintains a constant execution speed regardless of how large k or the array elements are, satisfying the follow-up requirement.
+  </ComparePanel>
+  <ComparePanel title="Linear Scan" tone="neutral">
+    Intuitive to implement but has O(n) time complexity proportional to the array length n. It is perfectly usable under small constraints, but performance may degrade as values increase.
+  </ComparePanel>
+</Compare>
+
+## Additional Notes
+
+The core of this problem lies in mathematically relating the count of missing numbers to indices and element values. Accurately understanding the `arr[i] - (i + 1)` formula makes it easy to derive the **binary search condition**. Including edge cases such as an empty array or a very large k during testing can verify the algorithm's robustness. While it is conventional to use `left + (right - left) // 2` to prevent overflow when calculating mid in binary search, Python has arbitrary-precision integers, so `(left + right) // 2` works safely as well.
+
+## Sources
+
+- LeetCode: [LeetCode 1539 - Kth Missing Positive Number](https://leetcode.com/problems/kth-missing-positive-number/)
