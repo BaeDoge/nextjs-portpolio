@@ -1,0 +1,93 @@
+---
+title: "[Coding Test] Binary Tree Diameter Calculation"
+publishedAt: "2026-12-08"
+summary: "A method to find the maximum path length by calculating subtree depths for each node using DFS."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given the root node of a binary tree, return the tree's diameter. The diameter of a tree is defined as the length of the longest path between any two nodes, and this path does not necessarily need to pass through the root. The path length is calculated as the number of edges between the two nodes. The number of nodes in the tree ranges from 1 to 10,000, and each node's value is an integer between -100 and 100.
+
+<Callout type="important" title="Exact Definition of Diameter"> **The diameter does not necessarily pass through the root**, and refers to the maximum number of edges among paths connecting any two nodes. Therefore, a path passing through a specific node could be the overall diameter, or it could exist within a subtree. </Callout>
+
+## Approach
+
+The diameter matches the maximum value among the sums of the left subtree depth and right subtree depth for each node. Therefore, we visit all nodes, calculate the path length passing through each node, and find the largest value. We use depth-first search (DFS) for this. We recursively obtain the depths of the left and right children of each node, then update a global or reference variable with the path length passing through the current node (left depth + right depth). **We must globally track the maximum path length passing through each node**, so the DFS function both returns the subtree height and updates the diameter.
+
+## Solution
+
+The `dfs` function returns the height of the subtree based on the current node. During execution, it updates the `diameter` variable to track the maximum diameter. It uses the `TreeNode` type provided by the LeetCode platform.
+
+```python
+from typing import Optional
+
+class Solution:
+    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
+        self.diameter = 0
+        
+        def dfs(node: Optional[TreeNode]) -> int:
+            if not node:
+                return 0
+            
+            left_depth = dfs(node.left)
+            right_depth = dfs(node.right)
+            
+            self.diameter = max(self.diameter, left_depth + right_depth)
+            
+            return 1 + max(left_depth, right_depth)
+        
+        dfs(root)
+        return self.diameter
+```
+
+<StatGrid>
+<Stat value="O(N)" label="Time Complexity" detail="Traverse all nodes once"></Stat>
+<Stat value="O(H)" label="Space Complexity" detail="Recursion call stack depth"></Stat>
+</StatGrid>
+
+Time complexity is $O(N)$. We visit every node exactly once and perform only constant-time operations at each node. Space complexity is $O(H)$. The recursion call stack depth is proportional to the tree height $H$, worst case $O(N)$ for a skewed tree, $O(\log N)$ for a balanced tree.
+
+## Alternative Approaches
+
+An approach using only function return values to manage state, without global or class member variables, is also possible. This method implements a recursive function that returns a `(높이, 지름)` pair to maintain a pure functional approach.
+
+```python
+from typing import Optional, Tuple
+
+class Solution:
+    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
+        def dfs(node: Optional[TreeNode]) -> Tuple[int, int]:
+            if not node:
+                return 0, 0
+            
+            left_height, left_diameter = dfs(node.left)
+            right_height, right_diameter = dfs(node.right)
+            
+            current_height = 1 + max(left_height, right_height)
+            current_diameter = max(left_diameter, right_diameter, left_height + right_height)
+            
+            return current_height, current_diameter
+        
+        _, max_diameter = dfs(root)
+        return max_diameter
+```
+
+<Compare>
+<ComparePanel title="Global Variable Approach" tone="good">
+Accumulates state using class members or external variables. Implementation is intuitive and requires no additional variables to be passed to the caller.
+</ComparePanel>
+<ComparePanel title="Tuple Return Approach" tone="info">
+Calculates height and updates diameter using only function return values. No side effects, making testing and reuse easier, and conforms to functional programming style.
+</ComparePanel>
+</Compare>
+
+This method also has time complexity $O(N)$ and space complexity $O(H)$. Only the use of global variables differs; the core algorithm logic and efficiency are identical.
+
+## Additional Notes
+
+You must clearly understand the definition of diameter. The diameter is not the longest path passing through the root, but the longest path between any two arbitrary nodes. Therefore, a path not passing through the root can be longer, so we must consider all cases passing through each node. Also, tree height is often defined as the number of edges from root to leaf node, but in this problem, we must clarify the standard for depth calculation for consistency of node count or edge count. In this solution, we treat leaf node depth as 0 and add 1 to the child node's depth.
+
+## Sources
+
+- LeetCode: [LeetCode 543 - Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
