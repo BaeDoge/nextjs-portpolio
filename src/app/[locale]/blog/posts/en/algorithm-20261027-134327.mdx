@@ -1,0 +1,81 @@
+---
+title: "[Coding Test] Maximum Sum of Minimum Subsequence"
+publishedAt: "2026-12-08"
+summary: "Find the minimum-size subsequence whose sum is strictly greater than the sum of the remaining elements, returned in descending order."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given an integer array `nums`, find a subsequence such that the sum of its elements is **strictly greater** than the sum of the remaining unselected elements. Among subsequences satisfying this condition, choose the one with the fewest elements; if there is a tie, choose the one with the largest sum. Finally, return the subsequence sorted in descending order. Under the given constraints, the solution is unique. The array length is at most 500, and element values are at most 100.
+
+## Approach
+
+To create a sum greater than the sum of the remaining elements, it is efficient to exclude smaller elements from the total sum and select larger elements first. Larger elements allow the sum to increase quickly with fewer elements. Therefore, sort the array in descending order, then select elements one by one from the front, comparing the sum of selected elements with the sum of the remaining elements. Stop when the sum of selected elements exceeds the sum of the remaining elements, obtaining a subsequence that simultaneously satisfies the minimum count and maximum sum conditions.
+
+## Solution
+
+Sort the array in descending order and compute the total sum of all elements. Traverse the sorted array from the front, selecting elements and accumulating their sum. In this process, if the sum of selected elements exceeds the remaining sum (total sum minus current sum), terminate the loop. The list of selected elements up to that point is the answer. Python's `sort` method is a stable sort, and its time complexity for descending order sorting is O(N log N).
+
+```python
+class Solution:
+    def minSubsequence(self, nums: List[int]) -> List[int]:
+        # 배열을 내림차순으로 정렬
+        nums.sort(reverse=True)
+        
+        # 전체 원소의 합 계산
+        total_sum = sum(nums)
+        
+        current_sum = 0
+        result = []
+        
+        # 원소를 앞에서부터 선택
+        for num in nums:
+            current_sum += num
+            result.append(num)
+            
+            # 선택된 원소의 합이 나머지 원소의 합보다 큰지 확인
+            # 나머지 원소의 합은 total_sum - current_sum
+            if current_sum > total_sum - current_sum:
+                break
+                
+        return result
+```
+
+Time complexity: O(N log N). Sorting takes O(N log N), and traversal takes O(N).
+Space complexity: O(N). O(N) auxiliary space is required for the sorting algorithm's space complexity and result list creation.
+
+## Alternative Approaches
+
+Since the range of element values is small (1 &lt;= nums[i] <= 100), counting sort can be used. Count the frequencies of elements and store them in an array, then select elements in descending order of value. In this case, the sorting process is performed in O(N + K), so it can be efficient when K (the maximum element value) is small compared to N. The overall time complexity is O(N + K), and since K = 100, it can be considered essentially O(N). The space complexity is O(K), the range of values.
+
+```python
+class Solution:
+    def minSubsequence(self, nums: List[int]) -> List[int]:
+        # 원소 값의 빈도수 계산 (카운팅 정렬 기반)
+        count = [0] * 101
+        for num in nums:
+            count[num] += 1
+            
+        total_sum = sum(nums)
+        current_sum = 0
+        result = []
+        
+        # 큰 값부터 선택
+        for val in range(100, 0, -1):
+            # 해당 값의 원소가 count[val]개 있음
+            for _ in range(count[val]):
+                current_sum += val
+                result.append(val)
+                
+                if current_sum > total_sum - current_sum:
+                    return result
+```
+
+## Additional Notes
+
+This problem is a typical example of a greedy algorithm. When two conditions, **minimum size** and **maximum sum**, are given simultaneously, the strategy of selecting larger elements first satisfies both conditions. Selecting smaller elements requires more elements to increase the sum, increasing the subsequence size or reducing the sum even at the same size. Also, since the problem specifies the return order as descending, the sorting process is essential.
+
+## Sources
+
+- LeetCode: [LeetCode 1403 - Minimum Subsequence in Non-Increasing Order](https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/)
