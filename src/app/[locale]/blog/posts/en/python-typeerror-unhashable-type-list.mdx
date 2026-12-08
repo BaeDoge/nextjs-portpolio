@@ -1,0 +1,71 @@
+---
+title: "[Troubleshooting] Python TypeError: unhashable type: 'list'"
+publishedAt: "2026-12-08"
+summary: "Summarizes the cause and solutions for the unhashable error that occurs when using a list as a dictionary key or set element."
+tag: "Troubleshooting"
+---
+
+## Symptom
+
+When attempting to use a `list` type as a dictionary key or include it as a `set` element in Python, a `TypeError: unhashable type: 'list'` occurs. This happens because lists are **mutable** objects, so a hash function cannot be applied to them.
+
+```python
+# Example: Attempting to use list as dictionary key
+d = {}
+d[[1, 2]] = "value"
+# TypeError: unhashable type: 'list'
+
+# Example: Attempting to include list as set element
+s = set()
+s.add([1, 2])
+# TypeError: unhashable type: 'list'
+```
+
+## Cause
+
+Python's `dict` and `set` manage data internally using hash tables. For an object to become a hash table key, it must be **hashable**, which means the object must be **immutable**. Since `list` is a **mutable** object that allows element addition, deletion, and modification, its hash value cannot be fixed. Therefore, it cannot be used as a key or set element.
+
+## Solution
+
+Convert the **mutable** `list` to an **immutable** `tuple` for use. Since `tuple` cannot be changed after creation, it is **hashable** and can be used as a dictionary key or set element.
+
+```python
+# Before fix: Using list (error occurs)
+my_list = [1, 2]
+d = {}
+# d[my_list] = "value" 
+
+# After fix: Convert to tuple and use
+my_tuple = tuple(my_list)
+d[my_tuple] = "value"
+print(d)  # {(1, 2): 'value'}
+```
+
+## Alternative Solutions
+
+In special cases where you must preserve the unique order of a list as a dictionary key or must use the list itself as a key (e.g., path tracking in graph adjacency lists), you can serialize the list to a string for use as a key. However, this method requires caution because differences in numeric type representation (e.g., `1` vs `1.0`) or whitespace handling can cause logically identical data to be recognized as different keys.
+
+```python
+# String serialization method (caution required)
+my_list = [1, 2]
+key_str = str(my_list)
+d = {key_str: "value"}
+
+# Safer serialization (using JSON with sort_keys option)
+import json
+my_list = [1, 2]
+key_str = json.dumps(my_list, sort_keys=True)
+d = {key_str: "value"}
+```
+
+## Additional Notes
+
+- A `tuple` containing **mutable** objects (e.g., `list`) is also **unhashable**. All elements of a `tuple` must be **immutable** for it to be **hashable**.
+- A similar error is `TypeError: unhashable type: 'dict'`. Since `dict` is also **mutable**, it cannot be used as a key or set element.
+- When deduplication of a list is needed, directly using `set` causes an error, so you must either convert to `tuple` and include in `set`, or write logic to remove duplicates while iterating the list.
+
+## Sources
+
+- StackOverflow: [Python, TypeError: unhashable type: 'list'](https://stackoverflow.com/questions/19371358/python-typeerror-unhashable-type-list) — Author: Rex(question), Brendan Long(answer) (CC BY-SA)
+- Tistory: [\[Python\] TypeError: unhashable type: 'list'](https://herjh0405.tistory.com/68) — Author: 호기심 많은 분석가
+- Tistory: [어떻게 TypeError: unhashable type: 'list'를 해결할 수 있을까요? \[중복\]](https://stack-queue.tistory.com/1007) — Author: 스택큐힙리스트
