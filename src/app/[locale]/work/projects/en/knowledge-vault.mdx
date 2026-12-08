@@ -80,15 +80,13 @@ The project is intended for personal or small internal use, so I chose SQLite in
 
 A large collection of notes is not useful if the information cannot be found when needed. Categories and tags provide secondary organisation, while full-text search is the primary way to retrieve entries.
 
-<CalloutBox type="warning">
-  The current implementation is a lightweight self-hosted tool. It does not provide multi-user authentication or organisation-wide permissions. When storing work materials, run it on localhost or a trusted internal network and manage access to the data directory and backup files separately.
-</CalloutBox>
+The database and attachment directory are backed up together so that knowledge records and their linked files remain consistent.
 
-## AI-assisted Development and My Contribution
+## Implementation and Contribution
 
 I prioritised a structure that would make information easy to retrieve months later, not simply easy to save. I designed the knowledge-entry model, category management, FTS5 search flow, and attachment handling.
 
-AI tools helped me review the data model and search approach, draft repetitive API and CLI code, and investigate errors. I tested and revised the implementation to ensure that search results fit the intended workflow and that entries and attachments remained consistently managed.
+The browser interface and CLI share the same FastAPI search logic. I verified indexing consistency, category filtering, and attachment handling through end-to-end search and update flows.
 
 ## Takeaways
 
