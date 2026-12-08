@@ -1,0 +1,56 @@
+---
+title: "[Coding Test] Determining if One String is a Subsequence of Another"
+publishedAt: "2026-12-03"
+summary: "This note covers an algorithm to check if string s is a subsequence of string t."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given two strings `s` and `t`, implement a function to check if `s` is a **subsequence** of `t`. A subsequence is a new string formed by deleting some (or none) of the characters from the original string while maintaining the **relative order** of the remaining characters. For example, `"ace"` is a subsequence of `"abcde"` but `"aec"` is not. The input strings have maximum lengths of 100 and 10^4 respectively, and consist only of lowercase English letters.
+
+## Approach
+
+The most intuitive and efficient method is the **two-pointer technique**. We iterate through `s`'s characters in order, finding matching characters in `t`. Since each character of `s` must appear in `t` after the previous match position, the search position in `t` only moves forward without backtracking. Return `true` if all characters of `s` are found in order in `t`; return `false` if `t` is exhausted before all characters of `s` are matched.
+
+## Solution
+
+```python
+def isSubsequence(s: str, t: str) -> bool:
+    # s가 빈 문자열이면 항상 부분수열입니다.
+    if not s:
+        return True
+    
+    # t가 s보다 짧으면 부분수열이 될 수 없습니다.
+    if len(s) > len(t):
+        return False
+
+    s_idx = 0
+    t_idx = 0
+    
+    # t의 모든 문자를 탐색하며 s의 현재 문자와 매칭 시도
+    while t_idx < len(t):
+        if s[s_idx] == t[t_idx]:
+            s_idx += 1
+            # s의 모든 문자를 찾았으면 종료
+            if s_idx == len(s):
+                return True
+        t_idx += 1
+        
+    return False
+```
+
+Time complexity: $O(N)$ (where $N$ is the length of `t`)
+Space complexity: $O(1)$
+
+## Alternative Approaches
+
+Dynamic Programming (DP) or **preprocessing** techniques can be used. These are particularly useful for the follow-up case where many `s` strings need to be checked against the same `t`. Build a table that stores, for each index in `t`, the first occurrence position of each alphabet character ('a'~'z') from that index onward. Then, when iterating through `s`, jump to the minimum index where the next required character appears. This approach incurs an initial build cost of $O(M \times 26)$ ($M$ is the length of `t`), but each subsequent `s` query can be processed in $O(K)$ ($K$ is the length of `s`), making it advantageous for multiple queries.
+
+## Additional Notes
+
+From the perspective of optimizing for multiple `s` strings as mentioned in the follow-up, the two-pointer approach takes $O(N)$ per `s`, resulting in $O(K \times N)$ total time. In contrast, using a preprocessed index table takes $O(K)$ per `s`, for a total of $O(K \times K + M \times 26)$ time. The appropriate strategy should be chosen based on the relationship between `K` and `M` and the number of queries. Additionally, Python's built-in `t.find(char, start)` method can be used to write a more concise implementation.
+
+## Sources
+
+- LeetCode: [LeetCode 392 - Is Subsequence](https://leetcode.com/problems/is-subsequence/)
