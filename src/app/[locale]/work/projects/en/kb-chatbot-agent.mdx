@@ -1,7 +1,7 @@
 ---
 title: "Generative AI Agent for KB's Customer Chatbot"
 publishedAt: "2026-04-01"
-summary: "Developed the Agent, document-based RAG knowledge bases, and response evaluation for KB's transition from a rule-based customer chatbot to generative AI."
+summary: "Worked on the Agent and RAG knowledge base for KB's generative chatbot transition, and improved financial-document processing with a Qwen3-VL-based parser."
 images:
   - "/projects/chatbot-rag/main.png"
 tag: "Generative AI / RAG"
@@ -18,7 +18,7 @@ tag: "Generative AI / RAG"
 
 This customer chatbot modernisation project ran from April to May 2026. The previous chatbot relied on predefined rules and keyword-oriented answers. When a customer's wording or context differed from the expected patterns, it could be difficult to retrieve the information they were looking for.
 
-The goal was to build a consultation Agent that could **understand the intent and context of a customer's question, retrieve relevant financial documents, and generate a natural-language response**. An Electronic Times report published on March 26, 2026 also described KB Kookmin Bank's direction to move beyond keyword-centred chatbot interactions towards intent analysis and natural-language responses.
+The goal was to build a consultation Agent that could **understand the intent and context of a customer's question, retrieve relevant financial documents, and generate a natural-language response**. The project team had 11–20 members; my responsibilities covered Agent development, knowledge-base construction, and response evaluation. An Electronic Times report published on March 26, 2026 also described KB Kookmin Bank's direction to move beyond keyword-centred chatbot interactions towards intent analysis and natural-language responses.
 
 [Electronic Times — KB Kookmin Bank upgrades its chatbot to an AI consultation agent (Mar 26, 2026)](https://www.etnews.com/20260326000047)
 
@@ -84,9 +84,17 @@ An important part of this project was to avoid assuming that the model already k
   </Step>
 </Steps>
 
+## Improving the financial-document parser
+
+While building the RAG knowledge base, I found that the vendor-provided parser did not reliably handle complex tables and information embedded in images across internal manuals, product terms, and product descriptions. This left operators with substantial manual review and cleanup.
+
+Rather than relying only on the existing parser, I compared open-source models in an external GPU environment and selected Qwen3-VL to use its visual document-understanding capabilities. I converted PDF pages into images, designed prompts for the document structures, and built a pipeline that extracts the content into structured HTML. I added post-processing and validation modules so that the parsed output could be checked before it was used in the knowledge base.
+
+After testing on an external GPU, I packaged the parser with Docker and deployed it to an internal V100 GPU environment. The parser supported knowledge-base construction for more than 5,000 financial documents.
+
 ## Technologies and capabilities
 
-<TechStack items={["LLM", "AI Agent", "RAG", "Document Embedding", "Knowledge Base", "Response Evaluation"]} />
+<TechStack items={["LLM", "Qwen3-VL", "AI Agent", "RAG", "PyMuPDF", "Document Parsing", "Prompt Engineering", "Docker", "Knowledge Base", "Response Evaluation"]} />
 
 - Structured financial-domain documents into searchable knowledge for generative AI
 - Connected customer questions and retrieval results in the Agent response flow
