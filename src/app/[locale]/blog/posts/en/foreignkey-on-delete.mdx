@@ -1,0 +1,70 @@
+---
+title: "[Troubleshooting] Resolving ForeignKey on_delete Missing Error"
+publishedAt: "2026-12-08"
+summary: "Resolves a TypeError that occurs when the `on_delete` argument is not specified for a `ForeignKey` field in Django 2.0 or later."
+tag: "Troubleshooting"
+---
+
+## Symptom
+
+When running the `python manage.py makemigrations` command in a Django 2.0+ environment, the following error occurs.
+
+```python
+Traceback (most recent call last):
+  ...
+TypeError: __init__() missing 1 required positional argument: 'on_delete'
+```
+
+This error occurs when defining the relationship between the child table (`Article`) and the parent table (`Categorie`). It typically appears when modifying an existing table structure that already contains data or adding new foreign key relationships.
+
+## Cause
+
+Starting with Django 2.0, `ForeignKey` and `OneToOneField` fields require the `on_delete` behavior to be explicitly specified when defining relationships. In previous versions, a default value was applied implicitly, but it was made a required argument to ensure data integrity and clarify deletion behavior. If the argument is omitted, Django detects the missing required argument during model initialization and raises a TypeError.
+
+## Solution
+
+You must add the `on_delete` argument to the foreign key field to define the deletion behavior. For most cases, using `CASCADE` is recommended to maintain data integrity.
+
+Code before modification:
+
+```python
+class Article(models.Model):
+    # ... 다른 필드들 ...
+    categorie = models.ForeignKey('Categorie')
+```
+
+Code after modification:
+
+```python
+class Article(models.Model):
+    # ... 다른 필드들 ...
+    categorie = models.ForeignKey(
+        'Categorie',
+        on_delete=models.CASCADE,
+    )
+```
+
+You can choose other deletion behaviors as needed. Afterward, running `makemigrations` again will generate the migration file normally.
+
+## Alternative Solutions
+
+If there are no special rules regarding data deletion and you want to keep related records even if the foreign key reference is broken, you can set `on_delete` to `DO_NOTHING`.
+
+```python
+class Article(models.Model):
+    # ... 다른 필드들 ...
+    categorie = models.ForeignKey(
+        'Categorie',
+        on_delete=models.DO_NOTHING,
+    )
+```
+
+In this case, when a parent record is deleted, Django will not take any action on the child records. Be cautious, as this may cause errors depending on the database's foreign key constraints.
+
+## Additional Notes
+
+The `on_delete` argument is equally required for `OneToOneField`, not just `ForeignKey`. Available values include `CASCADE`, `PROTECT`, `SET_NULL`, `SET_DEFAULT`, `RESTRICT`, and `DO_NOTHING`. You can check the detailed differences between each behavior in the official Django documentation. For `ManyToManyField`, the `on_delete` argument is not accepted directly unless a `through` model is used, and the deletion behavior for related models is defined in their individual foreign key fields.
+
+## Sources
+
+- StackOverflow: [Getting TypeError: __init__() missing 1 required positional argument: 'on_delete' when trying to add parent table after child table with entries](https://stackoverflow.com/questions/44026548/getting-typeerror-init-missing-1-required-positional-argument-on-delete) — Author: Christian LSANGOLA(question), cezar(answer) (CC BY-SA)
