@@ -21,7 +21,7 @@ export const homeText: Dictionary<HomeText> = {
     description: "AI Platform Engineer로서의 작업을 소개하는 포트폴리오 웹사이트",
     headline: ["Challenge-Oriented Developer,", "배승호 입니다."],
     featured: {
-      role: "AI & Cloud Backend Engineer",
+      role: "AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
     subline: "",
