@@ -1,0 +1,68 @@
+---
+title: "[Coding Test] Counting Valid Triangle Side Combinations"
+publishedAt: "2026-12-08"
+summary: "An efficient method to calculate the number of triplets from an integer array that can form the sides of a triangle."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given an integer array `nums`, you must return the number of combinations of three numbers chosen from this array that can form the sides of a triangle. For three numbers `a`, `b`, and `c` to form a triangle, **the sum of any two sides must be greater than the third side**. Sorting the array in ascending order simplifies this: you only need to check `a + b > c` for the largest side `c`. The constraints are an array length of up to 1000, with elements ranging from 0 to 1000.
+
+## Approach
+
+A brute-force approach exploring all triplets is $O(N^3)$, which is too slow for the given constraints. Sorting the array simplifies the condition to **comparing only the sum of the other two sides against the largest side**. We apply a two-pointer technique to efficiently find pairs `a` and `b` whose sum exceeds the fixed largest side `c`. By moving `left` and `right` pointers from both ends, we can linearly scan for valid ranges, significantly reducing the computational cost.
+
+<StatGrid>
+  <Stat value="O(N^2)" label="Time Complexity" detail="Two-pointer traversal after sorting"></Stat>
+  <Stat value="O(log N)" label="Space Complexity" detail="Stack space used by Python's sort"></Stat>
+</StatGrid>
+
+## Solution
+
+After sorting the array, fix the largest side `nums[k]` starting from the end. Within indices less than `k`, set `left` and `right` pointers to count pairs satisfying `nums[left] + nums[right] > nums[k]`. If the condition holds, all elements from `left` to `right - 1` will also satisfy it when paired with `nums[right]`, adding `right - left` combinations. Then, move `right` leftward to check the next candidate. If the condition fails, move `left` rightward to increase the sum.
+
+```python
+from typing import List
+
+class Solution:
+    def triangleNumber(self, nums: List[int]) -> int:
+        nums.sort()
+        n = len(nums)
+        count = 0
+        
+        for k in range(n - 1, 1, -1):
+            left = 0
+            right = k - 1
+            
+            while left < right:
+                if nums[left] + nums[right] > nums[k]:
+                    count += (right - left)
+                    right -= 1
+                else:
+                    left += 1
+                    
+        return count
+```
+
+The overall time complexity is $O(N^2)$ due to sorting ($O(N \log N)$) and the two-pointer traversal ($O(N^2)$). The space complexity is generally $O(\log N)$, depending on the sorting algorithm implementation.
+
+## Alternative Approaches
+
+Binary search can be used to find the range of `k` satisfying `nums[i] + nums[j] > nums[k]` for fixed sides `nums[i]` and `nums[j]` (`i < j`). Using `bisect_right` on the sorted array to find the first index greater than `nums[i] + nums[j] - 1` identifies all valid elements from that index up to `j`. While intuitive, this approach **may be slower than the two-pointer method due to the added logarithmic factor of binary search**.
+
+<Compare>
+  <ComparePanel title="Two-Pointer Approach" tone="good">Since it explores the other two sides from both ends for a fixed side, it achieves constant-time processing per step, making the overall $O(N^2)$ optimal.</ComparePanel>
+  <ComparePanel title="Binary Search Approach" tone="info">It finds the range of the third side in logarithmic time for two fixed sides, but combines with a nested loop to result in $O(N^2 \log N)$.</ComparePanel>
+</Compare>
+
+## Additional Notes
+
+<Callout type="warning" title="Handling Zeros and Negative Numbers">
+Although constraints specify elements are non-negative, triangle sides must be positive. After sorting, zeros naturally fail the condition `0 + 0 > c`, so the algorithm works correctly without explicit filtering.
+</Callout>
+With a maximum array length of 1000, an $O(N^2)$ algorithm performs roughly $10^6$ operations, well within acceptable limits. Even with duplicate elements, combinations are counted based on indices, ensuring accurate counting as required by the problem.
+
+## Sources
+
+- LeetCode: [LeetCode 611 - Valid Triangle Number](https://leetcode.com/problems/valid-triangle-number/)
