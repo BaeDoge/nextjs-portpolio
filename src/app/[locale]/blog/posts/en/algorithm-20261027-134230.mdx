@@ -1,0 +1,77 @@
+---
+title: "[Coding Test] Trie Implementation"
+publishedAt: "2026-12-08"
+summary: "This note summarizes how to efficiently handle string insertion, search, and prefix checks by implementing the Trie data structure."
+tag: "Algorithm"
+---
+
+## Problem
+
+A Trie (prefix tree) is a tree data structure for efficiently storing and retrieving keys in a set of strings. This problem requires implementing a `Trie` class. The class must include an initialization method, `insert` for inserting a string, `search` for checking whether a specific string exists, and `startsWith` for checking whether any string starts with a specific prefix. According to the constraints, the length of strings and prefixes is at most 2000, and the total number of calls is within 30,000. All characters consist of lowercase English letters.
+
+## Approach
+
+A Trie is a structure where each node represents a character, and the path from the root to a specific node forms a string. Each node has pointers (or a hash map/array) to child nodes and a flag indicating whether the node marks the end of a word.
+1. **`insert`**: Start from the root, moving while creating child nodes for each character in the string if they do not exist. Set the 'end of word' flag on the last character node.
+2. **`search`**: Start from the root, moving while checking whether child nodes corresponding to each character in the string exist. Check whether the 'end of word' flag is set upon reaching the last character.
+3. **`startsWith`**: Operates similarly to `search`, but upon reaching the last node, it does not check the 'end of word' flag and simply verifies whether a path with the given prefix exists.
+
+## Solution
+
+Using an array to manage child nodes can improve space efficiency and access speed. Each node includes an array of size 26 to correspond to the 26 lowercase letters.
+
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = [None] * 26
+        self.is_end_of_word = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+    
+    def _index(self, char):
+        return ord(char) - ord('a')
+
+    def insert(self, word: str) -> None:
+        node = self.root
+        for char in word:
+            index = self._index(char)
+            if not node.children[index]:
+                node.children[index] = TrieNode()
+            node = node.children[index]
+        node.is_end_of_word = True
+
+    def search(self, word: str) -> bool:
+        node = self.root
+        for char in word:
+            index = self._index(char)
+            if not node.children[index]:
+                return False
+            node = node.children[index]
+        return node.is_end_of_word
+
+    def startsWith(self, prefix: str) -> bool:
+        node = self.root
+        for char in prefix:
+            index = self._index(char)
+            if not node.children[index]:
+                return False
+            node = node.children[index]
+        return True
+```
+
+Time complexity: `insert`, `search`, and `startsWith` are all $O(L)$ proportional to the string length $L$.
+Space complexity: $O(\sum L)$ proportional to the sum of the maximum lengths of all inserted characters. Since each node has 26 pointers, a constant factor is multiplied.
+
+## Alternative Approaches
+
+There is a method of managing child nodes using a hash map. Instead of an array, initializing with `children = {}` stores only actual existing child nodes, which can save memory when there are many empty spaces. However, instead of indexing operations ($O(1)$), hash operations ($O(1)$ average) occur, and checking whether child nodes exist requires checking key existence, making implementation somewhat more complex. The array approach has a fixed size but index access is very fast, so for this problem with a small and fixed alphabet size, the array approach is generally more efficient.
+
+## Additional Notes
+
+Tries are widely used for prefix-based search, autocomplete, and dictionary spell checkers. The `startsWith` method has almost the same logic as the `search` method, but differs in that it does not check the `is_end_of_word` flag of the final node. Since string lengths can be up to 2000 in the constraints, using loops instead of deep recursive calls reduces the risk of stack overflow and is advantageous for performance.
+
+## Sources
+
+- LeetCode: [LeetCode 208 - Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/)
