@@ -31,7 +31,7 @@ export const homeText: Dictionary<HomeText> = {
     description: "Portfolio website showcasing my work as an AI Platform Engineer",
     headline: ["Challenge-Oriented Developer,", "This is Seung Ho Bae."],
     featured: {
-      role: "AI & Cloud Backend Engineer",
+      role: "AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
     subline: "",
