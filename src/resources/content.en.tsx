@@ -34,11 +34,11 @@ export const aboutEn: About = {
     ...about.intro,
     description: (
       <>
-        I&apos;m an <strong>AI Platform Engineer at KB Kookmin Bank</strong>, building and operating customer-facing AI services with <strong>Python, Kubernetes, and AWS</strong>.
+        I&apos;m an <strong>AI Platform Engineer in the Customer Contact Innovation Department at KB Kookmin Bank</strong>. My work includes developing and operating chatbot, callbot, and remote financial-service systems.
         <br /><br />
-        I have worked on modernising <strong>rule-based chatbots into generative AI and RAG-based services</strong>, as well as building an internal platform that brings chatbot learning and operations workflows together.
+        I built an internal platform that integrates training data and operational information across customer chatbots, employee chatbots, and callbots. I designed a shared ontology structure and query-analysis features, then added Ragas-based evaluation so legacy ML chatbot responses and generative chatbot responses could be reviewed together.
         <br /><br />
-        I care about more than writing code. I focus on building systems that run reliably in production and work when real users need them.
+        For financial documents that the vendor parser could not handle well, I developed a Qwen3-VL-based parser and supported knowledge-base construction for more than 5,000 documents. I currently work on KB&apos;s video consultation and related video-call systems.
       </>
     ),
   },
@@ -55,9 +55,9 @@ export const aboutEn: About = {
             <span data-experience-date>May 2026 — Present</span>
             <strong data-experience-title>KB Video Consultation System — Development and Operations</strong>
             <br />
-            I develop new features for and operate a video-consultation channel that supports remote financial-product subscriptions and related banking services.
+            I develop new features for and operate a video-consultation channel that supports remote financial-product subscriptions and related banking services as part of a 6–10-person project team.
             <br />
-            I also operate the real-name verification and new trust-subscription video-call systems, and develop service improvements based on VOC from frontline employees and customers. My work also includes functions related to identity verification, such as ID authenticity checks and face matching.
+            I also operate the real-name verification and new trust-subscription video-call systems, and develop service improvements based on VOC from frontline employees and customers. My work includes functions related to identity verification, such as ID authenticity checks and face matching.
             <a
               href="https://www.bizwnews.com/news/articleView.html?idxno=134113"
               target="_blank"
@@ -73,7 +73,7 @@ export const aboutEn: About = {
             <br />
             Contributed to the transition from a rule-based chatbot to a generative answer system that can respond to customer intent and context.
             <br />
-            My scope covered Agent development, RAG knowledge-base construction and embeddings for topic-specific documents such as product descriptions and terms, and Agent response evaluation.
+            On an 11–20-person project team, my scope covered Agent development, RAG knowledge-base construction and embeddings for documents such as product descriptions and terms, and Agent response evaluation. I also developed a Qwen3-VL-based parser to address limitations in processing complex financial documents, supporting knowledge-base construction for more than 5,000 documents.
             <a
               href="https://www.etnews.com/20260326000047"
               target="_blank"
@@ -87,17 +87,13 @@ export const aboutEn: About = {
             <span data-experience-date>Jun 2025 — Mar 2026</span>
             <strong data-experience-title>AI Learning Management Platform</strong>
             <br />
-            An AI learning-management platform that removed the manual work and
-            duplicated effort of running multiple chatbots. An in-house project built with
-            one junior developer, where I covered most of the development: infrastructure,
-            cloud, web server, AI models and analysis features.
+            An in-house, two-developer project built with one junior developer. I covered most of the development, including infrastructure, cloud, web services, AI models, and analytics. I designed a shared ontology structure across channels and built query-type, query-spike, and fallback analysis. After the generative-AI chatbot transition, I added Ragas-based evaluation to review legacy ML and generative chatbot responses in parallel. Five business users use the platform.
           </>,
           <>
             <span data-experience-date>Dec 2022 — Sep 2024</span>
             <strong data-experience-title>Financial AI Center — Photorealistic Avatar-based AI Financial Assistant</strong>
             <br />
-            EKS cluster management, cloud cost optimisation via Lambda scheduling and
-            HPA, and DevOps / CI-CD pipeline construction.
+            On an 11–20-person project team, I developed and maintained the NLP, Vision, and Hub servers, managed the AWS EKS infrastructure and training data, optimised cloud costs with Lambda scheduling and HPA, and built DevOps / CI-CD pipelines.
           </>,
         ],
         images: (about.work.experiences?.[0] as any)?.images?.map((img: any, i: number) => ({
