@@ -106,17 +106,7 @@ python main.py check
 
 Demo mode can be used to inspect the planning flow and image-generation output with test input. Actual image generation requires the model files and a correctly configured CUDA environment.
 
-## Current Scope and Limitations
 
-<CalloutBox type="warning">
-  The public repository is an experimental implementation of an image-generation and scene-composition pipeline. Without a VLM, semantic image checking relies on CLIP ranking and basic quality checks. It also does not guarantee that a character's appearance, clothing, or proportions remain identical across multiple panels; reference-image conditioning and additional training for consistent characters remain areas for further experimentation.
-</CalloutBox>
-
-Some execution paths are built around a particular multi-panel content format, so this should not be considered a general-purpose image editor or a complete comic-production application. The current focus is to keep planning, candidate generation, image comparison, and panel composition as separate steps that can be improved independently.
-
-## AI-assisted Development and My Contribution
-
-I planned the pipeline around more than simply calling an image-generation model. I defined how scenes should be prepared, how candidates should be compared, and how selected images should be assembled. AI tools helped me explore storyboard structures, prompt design, validation criteria, and implementation options. I ran the models directly in a GPU environment, reviewed the generated results, and adjusted the code based on image quality and scene relevance.
 
 ## Takeaways
 
