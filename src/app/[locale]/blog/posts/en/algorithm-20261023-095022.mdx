@@ -1,0 +1,74 @@
+---
+title: "[Coding Test] Finding the Number of Complete Staircase Rows Using Binary Search"
+publishedAt: "2026-12-03"
+summary: "This problem calculates the number of complete staircase rows that can be formed with n coins using binary search or a mathematical formula."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given an integer `n`, you want to build a staircase consisting of `k` rows. The `i`-th row requires exactly `i` coins. The last row may be incomplete. You must return the number of complete rows of the staircase that can be completed with the given `n` coins.
+
+For example, if `n = 5`, use 1 coin for row 1 and 2 coins for row 2, consuming a total of 3 coins. Row 3 requires 3 coins, but only 2 remain, so row 3 is not completed. Therefore, the number of completed rows is 2. The constraint is that `n` ranges from 1 to `2^31 - 1`.
+
+## Approach
+
+Let the number of completed rows be `k`. The total number of coins needed to complete `k` rows is expressed as `1 + 2 + ... + k`. According to the arithmetic series sum formula, this becomes `k * (k + 1) / 2`.
+
+We need to find the largest integer `k` satisfying `k * (k + 1) / 2 <= n`. Since the required number of coins increases monotonically as `k` increases, **Binary Search** can be applied. The search range is set from a minimum of `1` to a maximum of `n` (or more efficiently, an approximation of `sqrt(2n)`).
+
+Additionally, a mathematical approach to find the positive root of the quadratic equation `k^2 + k - 2n = 0` is possible. According to the quadratic formula, `k = (-1 + sqrt(1 + 8n)) / 2`, and flooring this value to an integer gives the answer.
+
+## Solution
+
+The Python code to find the answer using binary search is as follows. If the number of coins needed to complete up to the `mid`-th row in the search space is less than or equal to `n`, `mid` is a possible answer candidate, so `left` is increased to `mid + 1` to explore larger values. Otherwise, `right` is reduced to `mid - 1`.
+
+```python
+class Solution:
+    def arrangeCoins(self, n: int) -> int:
+        left = 1
+        right = n
+        
+        while left <= right:
+            mid = (left + right) // 2
+            # mid개의 행을 완성하는 데 필요한 동전 수: mid * (mid + 1) / 2
+            coins_needed = mid * (mid + 1) // 2
+            
+            if coins_needed == n:
+                return mid
+            elif coins_needed < n:
+                left = mid + 1
+            else:
+                right = mid - 1
+                
+        return right
+```
+
+Time complexity: **O(log n)**. Binary search takes logarithmic time.
+Space complexity: O(1). No additional memory is used.
+
+## Alternative Approaches
+
+A mathematical approach (quadratic equation solution) can be used. Transform the inequality `k(k+1)/2 <= n` into `k^2 + k - 2n <= 0` and apply the quadratic formula. The positive root is `(-1 + sqrt(1 + 8n)) / 2`. Converting this value to an integer gives the answer.
+
+```python
+import math
+
+class Solution:
+    def arrangeCoins(self, n: int) -> int:
+        return int((-1 + math.sqrt(1 + 8 * n)) / 2)
+```
+
+Time complexity: O(1) or O(log n) (depends on the square root operation implementation, but generally considered constant time).
+Space complexity: O(1).
+The code implementation is simpler than binary search, but caution is needed because floating-point precision issues may occur when `n` is very large. For this problem's constraints (`n <= 2^31 - 1`), floating-point errors do not occur, so it can be used safely.
+
+## Additional Notes
+
+Since the range of `n` is close to the maximum value of `int`, caution is needed in languages such as C/C++ because overflow may occur during the `mid * (mid + 1)` calculation. Python automatically handles large integers, so there is no problem, but when using other languages, you need to use the `long` type or logic that prevents overflow during `mid` calculation.
+
+Also, when the binary search termination condition `left > right` is met, `right` becomes the largest value satisfying the last condition, so returning `right` is the correct pattern.
+
+## Sources
+
+- LeetCode: [LeetCode 441 - Arranging Coins](https://leetcode.com/problems/arranging-coins/)
