@@ -1,0 +1,61 @@
+---
+title: "[Coding Test] Boyer-Moore Majority Vote Algorithm"
+publishedAt: "2026-12-08"
+summary: "Summarizes an algorithm to find the majority element appearing more than n/2 times in an array using linear time and constant space."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given an integer array `nums`, implement a function that returns the **majority element**. A majority element is defined as an element that appears more than `n / 2` times, where `n` is the size of the array. Assume that the input array always contains a majority element.
+
+For example, in an array of length 3 `[3, 2, 3]`, the majority element is 3. In an array of length 7 `[2, 2, 1, 1, 1, 2, 2]`, the majority element is 2. Constraints: array length is at most 50,000, and element values range from -10^9 to 10^9.
+
+## Approach
+
+The most intuitive approaches use a hash map or sorting, but they cannot be used if we must satisfy the additional requirement of `O(1)` space complexity. In this case, the **Boyer–Moore Majority Vote Algorithm** can be applied.
+
+The core idea of this algorithm is "cancellation through opposition." If we assume that encountering two different elements removes both, the remaining element will be the majority element. Since the majority element exceeds half of the total, even if all other elements try to cancel it out, at least one instance will remain.
+
+Therefore, we iterate through the array while maintaining a variable for the current candidate and its occurrence count. When the count reaches 0, we set a new candidate. If the current element matches the candidate, we increment the count; otherwise, we decrement it.
+
+## Solution
+
+The following code finds the majority element using the Boyer-Moore algorithm. It iterates through the array once to update the candidate and count.
+
+```python
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        candidate = None
+        count = 0
+        
+        for num in nums:
+            if count == 0:
+                candidate = num
+            if num == candidate:
+                count += 1
+            else:
+                count -= 1
+                
+        return candidate
+```
+
+This code processes the array of length `n` in a single loop, resulting in a time complexity of `O(n)`. It uses only two integer variables without additional arrays or hash maps, yielding a space complexity of `O(1)`. Since the problem guarantees that a majority element always exists, the value stored in `candidate` at the end is the correct answer.
+
+## Alternative Approaches
+
+Another approach is to use **Sorting**. If the array is sorted, the majority element will always be located at the middle index (`n // 2`). Thus, sorting the array and returning the value at that index is sufficient.
+
+The time complexity becomes `O(n log n)` depending on the sorting algorithm, and space complexity may be `O(1)` or `O(n)` depending on the language's sorting implementation. However, this does not satisfy the additional requirement of `O(n)` time complexity.
+
+Another method uses a **Hash Table** to count the occurrences of each element. After recording the frequency of all elements, we find the one that exceeds `n / 2`. While the time complexity is `O(n)`, it requires `O(n)` space in the worst case, failing to meet the `O(1)` space constraint.
+
+## Additional Notes
+
+The Boyer-Moore Majority Vote Algorithm is accurate under the assumption that a majority element definitely exists. If there is a possibility that no majority element exists, an additional verification step is required: iterate through the array once more to count occurrences and confirm whether the candidate found by the algorithm is actually the majority element. Even in this case, the time complexity remains `O(n)` and space complexity remains `O(1)`.
+
+This algorithm can also be applied to extended problems that find elements appearing at least `n / k` times (k-majority elements). In such cases, the algorithm can be extended by maintaining `k-1` candidates and their respective counts.
+
+## Sources
+
+- LeetCode: [LeetCode 169 - Majority Element](https://leetcode.com/problems/majority-element/)
