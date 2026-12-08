@@ -1,0 +1,63 @@
+---
+title: "[Coding Test] Finding the Middle Node of a Linked List"
+publishedAt: "2026-12-08"
+summary: "Returns the middle node of a singly linked list."
+tag: "Algorithm"
+---
+
+## Problem
+
+For a given `head` of a singly linked list, return the **middle node**. If there are two middle nodes, return the second one.
+
+For example, if the input is `[1,2,3,4,5]`, the middle node is `3`, so return `[3,4,5]`. If the input is `[1,2,3,4,5,6]`, the middle nodes are `3` and `4`, so return the second one, `4`, resulting in `[4,5,6]`.
+
+The number of nodes in the linked list ranges from 1 to 100, and each node's value is between 1 and 100.
+
+## Approach
+
+Since the size of the linked list is unknown beforehand, storing all nodes in an array and calculating the index requires extra space. Instead, we can apply the **two-pointer technique** using two pointers.
+
+Initialize both the `fast` and `slow` pointers at the start of the list (`head`). In each iteration, move the `fast` pointer two steps and the `slow` pointer one step.
+
+Terminate the loop when the `fast` pointer reaches the end of the list (`null`) or the node before it is `null`. At this point, the node where the `slow` pointer is located is exactly the target. This method is efficient as it only traverses the list once.
+
+## Solution
+
+Initialize both pointers and loop while the `fast` pointer remains within valid bounds. Return the `slow` pointer at the end of the loop.
+
+```python
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        fast = head
+        slow = head
+        
+        while fast and fast.next:
+            fast = fast.next.next
+            slow = slow.next
+            
+        return slow
+```
+
+Time complexity: $O(N)$ (where N is the number of nodes). It runs in linear time since it only moves half the length of the list.
+Space complexity: $O(1)$. It uses only two pointer variables without any additional data structures.
+
+## Alternative Approaches
+
+The first alternative is to calculate the total length of the list first, then move half that distance. This requires two passes, so while the time complexity remains $O(N)$, the constant factor may be larger. The space complexity is $O(1)$.
+
+The second alternative is to store all nodes in an array and calculate the index. If the array length is $N$, the middle node's index is $N // 2$. This approach has $O(N)$ time complexity but is inefficient due to its $O(N)$ space complexity, as it stores every node.
+
+## Additional Notes
+
+The key is returning the second middle node based on the problem's definition. When the number of nodes is even, the condition must be structured so that the `slow` pointer points to the second middle node exactly when the `fast` pointer reaches the end.
+
+The `while fast and fast.next:` condition continues the loop as long as `fast` is not `null` and `fast.next` is also not `null`. This prevents `fast` from going past the end of the list while ensuring it correctly finds the second middle node even when the number of nodes is even.
+
+## Sources
+
+- LeetCode: [LeetCode 876 - Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/)
