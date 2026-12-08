@@ -1,7 +1,7 @@
 ---
 title: "AI 학습관리 플랫폼"
 publishedAt: "2026-04-01"
-summary: "고객용 챗봇·직원용 챗봇·콜봇의 학습데이터와 운영 업무를 통합하고, 유사 질의 분석과 운영 효율화를 지원하는 사내 AI 플랫폼을 개발했습니다."
+summary: "고객용 챗봇·직원용 챗봇·콜봇의 데이터와 운영 업무를 통합하고, 온톨로지 기반 데이터 구조와 Ragas 답변 평가 기능을 구축한 사내 AI 플랫폼입니다."
 images:
   - "/projects/kb-lms/main.jpg"
 tag: "Enterprise AI / Data Platform"
@@ -37,13 +37,14 @@ tag: "Enterprise AI / Data Platform"
 
 ## 담당 역할과 기여
 
-개발자 1명과 함께 진행한 그룹 내 자체개발 프로젝트로, 저는 인프라와 클라우드 환경부터 웹서버, 데이터 처리, AI 모델 및 분석 기능까지 개발 업무 대부분을 담당했습니다.
+후배 개발자 1명과 함께 진행한 2인 개발 프로젝트로, 저는 인프라와 클라우드 환경부터 웹서버, 데이터 처리, AI 모델 및 분석 기능까지 개발 업무 대부분을 담당했습니다.
 
 <MetricRow
   items={[
-    { value: "2명", label: "개발 참여 인원" },
-    { value: "약 50%", label: "운영 관리 인력 감소" },
-    { value: "100만 건+", label: "많게는 하루 고객 데이터 유입량" }
+    { value: "2명", label: "개발 인원" },
+    { value: "절반", label: "도입 후 운영 담당 인원" },
+    { value: "5명", label: "현업 사용자" },
+    { value: "100만 건+", label: "일 최대 고객 질의 데이터" }
   ]}
 />
 
@@ -114,22 +115,31 @@ FastAPI REST API
     {
       title: "통계 및 데이터 시각화",
       content: <Text variant="body-default-s" onBackground="neutral-weak">시간대별 질의량, 주요 문의 유형, 미응답 질의 등 운영 데이터를 분석해 담당자가 개선 대상을 파악할 수 있도록 했습니다.</Text>
+    },
+    {
+      title: "생성형 챗봇 답변 평가",
+      content: <Text variant="body-default-s" onBackground="neutral-weak">Ragas 기반 평가 기능을 추가해 기존 ML 챗봇과 생성형 챗봇의 답변을 한 플랫폼에서 함께 검증하고 비교할 수 있도록 했습니다.</Text>
     }
   ]}
 />
+
+## 생성형 챗봇 답변 평가
+
+생성형 챗봇 전환 이후에는 기존 ML 챗봇과 생성형 챗봇의 답변 품질을 함께 확인할 필요가 있었습니다. 이를 위해 Ragas 기반 평가 기능을 플랫폼에 추가하고, 두 챗봇의 응답을 같은 운영 화면에서 병행해 검증하고 비교할 수 있도록 했습니다. 운영 담당자가 전환 이후 답변의 차이와 개선 대상을 확인할 수 있도록 평가 결과를 플랫폼의 기존 질의 분석 기능과 함께 제공했습니다.
 
 ## 프로젝트 결과
 
 | 항목 | 개선 내용 |
 | --- | --- |
-| 운영 관리 | 기존 대비 운영 관리 인력 약 50% 감소 |
+| 운영 관리 | 실제 운영 담당 인원이 기존의 절반으로 감소 |
+| 현업 활용 | 현업 사용자 5명이 공통 플랫폼 활용 |
 | 데이터 관리 | 채널별로 분산된 데이터를 통합 기준으로 관리 |
 | 상품 및 답변 변경 | 채널별 반복 작업을 줄이고 변경 이력 추적 가능 |
-| 운영 분석 | 유사 질의와 주요 문의 현황을 데이터 기반으로 확인 |
+| 운영 분석 및 평가 | 유사 질의, 주요 문의, ML·생성형 챗봇 답변을 함께 확인 |
 
 ## 기술 스택
 
-<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "MySQL", "Redis", "AWS EKS", "Kubernetes", "Docker", "ETL", "Embeddings", "PEFT", "Tabulator", "Plotly"]} />
+<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "MySQL", "Redis", "AWS EKS", "Kubernetes", "Docker", "ETL", "Embeddings", "PEFT", "Ragas", "Tabulator", "Plotly"]} />
 
 ## 프로젝트에서 얻은 경험
 
