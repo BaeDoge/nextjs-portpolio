@@ -1,0 +1,89 @@
+---
+title: "[Coding Test] Finding Peak Element Using Binary Search"
+publishedAt: "2026-12-03"
+summary: "A method to find the index of a peak element in O(log n) time using binary search in an integer array where adjacent elements are distinct."
+tag: "Algorithm"
+---
+
+## Problem
+
+A peak element is an element strictly greater than its adjacent neighbors. Given a 0-indexed integer array `nums`, return the index of a peak element. If multiple peak elements exist, return the index of any one.
+
+Both ends of the array are treated as negative infinity (`-∞`). That is, `nums[-1]` and `nums[n]` are smaller than any element in the array, so end elements can also be peak elements depending on the condition. The algorithm must satisfy O(log n) time complexity.
+
+```python
+# 입력 예시
+nums = [1, 2, 3, 1]
+# 출력: 2 (원소 3이 피크)
+```
+
+## Approach
+
+The problem's core constraint, O(log n) time complexity, suggests applying binary search rather than linear search (O(n)).
+
+When checking the array's midpoint `mid`, if `nums[mid]` is greater than `nums[mid + 1]`, since the right end is negative infinity, a peak element must exist in the right segment relative to `mid`. Conversely, if `nums[mid]` is less than `nums[mid + 1]`, `mid + 1` is greater than the current `mid`, so a path open toward the left end (negative infinity) exists, and this segment also contains a peak element.
+
+Therefore, at each step, halve the search range based on the comparison result.
+
+## Solution
+
+Implement binary search. Use `left` and `right` pointers to narrow the search range. Compare the midpoint `mid` with the next value `mid + 1` and move to the segment where a peak exists.
+
+```python
+from typing import List
+
+class Solution:
+    def findPeakElement(self, nums: List[int]) -> int:
+        left, right = 0, len(nums) - 1
+        
+        while left < right:
+            mid = (left + right) // 2
+            
+            # nums[mid]와 nums[mid+1] 비교
+            # nums[mid] < nums[mid+1] 이면 피크는 오른쪽에 있음
+            if nums[mid] < nums[mid + 1]:
+                left = mid + 1
+            # nums[mid] > nums[mid+1] 이면 피크는 왼쪽(또는 mid 자신)에 있음
+            else:
+                right = mid
+                
+        return left
+```
+
+- Time complexity: O(log n) - the search range is halved each iteration.
+- Space complexity: O(1) - no additional data structures are used.
+
+## Alternative Approaches
+
+A recursive binary search implementation also satisfies the same O(log n) time complexity.
+
+Using a recursive function, pass the `left` and `right` ranges to search. The termination condition is when `left == right`, at which point `left` is the index of the peak element. The logic is the same as the iterative approach, but since it uses the function call stack, space complexity can increase to O(log n).
+
+```python
+from typing import List
+
+class Solution:
+    def findPeakElement(self, nums: List[int]) -> int:
+        def binary_search(left: int, right: int) -> int:
+            if left == right:
+                return left
+            
+            mid = (left + right) // 2
+            
+            if nums[mid] < nums[mid + 1]:
+                return binary_search(mid + 1, right)
+            else:
+                return binary_search(left, mid)
+                
+        return binary_search(0, len(nums) - 1)
+```
+
+## Additional Notes
+
+- The problem constraints specify `nums[i] != nums[i + 1]`, so there is no need to consider flat segments (cases where adjacent elements are equal).
+- If the array length is 1, the `while` loop condition (`left < right`) is immediately false, so it correctly returns `left` (i.e., 0).
+- As a variation of binary search, it has a structure that narrows the range until `left == right`, similar to the pattern of finding the "first/last index satisfying a condition".
+
+## Sources
+
+- LeetCode: [LeetCode 162 - Find Peak Element](https://leetcode.com/problems/find-peak-element/)
