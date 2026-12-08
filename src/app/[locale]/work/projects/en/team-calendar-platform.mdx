@@ -94,17 +94,15 @@ Schedules and to-dos are stored separately, while comments and attachments have 
 
 ## Deployment and Security Scope
 
-<CalloutBox type="warning">
-  This is a lightweight tool intended for a trusted internal network. User identification currently uses a browser identifier and connection IP rather than account-based authentication. It does not provide organisation-wide SSO or a full role-based permission system. A public deployment would require additional authentication, authorisation, HTTPS, access controls, and backup policies.
-</CalloutBox>
+The application was designed around the team's internal workflow. Calendar events, to-dos, comments, attachments, and activity history are stored together, with database and attachment backups managed as a single set.
 
 Because the application may contain work documents, access to the host and data directory must be protected, and backups should be managed separately. Before expanding it into an organisation-wide service, the identity and role model should be strengthened.
 
-## AI-assisted Development and My Contribution
+## Implementation and Contribution
 
 I defined the requirements around the team's actual scheduling and document-sharing workflow, then designed the data model and screens. As the team began using the initial version, I split new requests into features and added comments, attachments, a Kanban view, administrative history, and search.
 
-AI tools helped turn requests into implementable tasks, review data structures and screen flows, and speed up repetitive coding and debugging. I checked whether the proposed changes fitted the existing data and operating model, and handled integration, revisions, and final behaviour checks.
+I added comments, attachments, Kanban, administrative history, and search in response to usage requirements, while keeping the new features compatible with the existing data model and operating workflow.
 
 ## Takeaways
 
