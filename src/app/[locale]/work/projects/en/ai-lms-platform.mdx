@@ -1,7 +1,7 @@
 ---
 title: "AI Learning Management Platform"
 publishedAt: "2026-04-01"
-summary: "Built an internal AI platform that centralises training data and operations across customer chatbots, employee chatbots, and callbots, with query analysis and operational insights."
+summary: "Built an internal AI platform that integrates chatbot and callbot data, with a shared ontology model, query analytics, and Ragas-based response evaluation."
 images:
   - "/projects/kb-lms/main.jpg"
 tag: "Enterprise AI / Data Platform"
@@ -39,13 +39,14 @@ I worked on an integrated platform to centralise training data and operational i
 
 ## My role and contribution
 
-This was an in-house project built by a two-person development team. I was responsible for most of the development work, spanning infrastructure and cloud environments, web services, data processing, AI models, and analytics features.
+This was an in-house project built with one junior developer in a two-person development team. I was responsible for most of the development work, spanning infrastructure and cloud environments, web services, data processing, AI models, and analytics features.
 
 <MetricRow
   items={[
     { value: "2", label: "Developers on the project" },
-    { value: "~50%", label: "Reduction in operations staffing" },
-    { value: "1M+", label: "Customer data on high-volume days" }
+    { value: "Half", label: "Operational staff after launch" },
+    { value: "5", label: "Business users" },
+    { value: "1M+", label: "Customer queries on peak days" }
   ]}
 />
 
@@ -116,22 +117,31 @@ Operations dashboard and analytics
     {
       title: "Statistics and data visualisation",
       content: <Text variant="body-default-s" onBackground="neutral-weak">Analyses operational data such as query volume by time, frequent inquiry types, and unanswered queries to help identify areas for improvement.</Text>
+    },
+    {
+      title: "Generative chatbot response evaluation",
+      content: <Text variant="body-default-s" onBackground="neutral-weak">Adds Ragas-based evaluation so legacy ML chatbot responses and generative chatbot responses can be reviewed and compared in the same platform.</Text>
     }
   ]}
 />
+
+## Generative chatbot response evaluation
+
+After the transition to generative AI, operators also needed to review response quality alongside the existing ML chatbot. I added a Ragas-based evaluation feature so responses from the legacy ML chatbot and the generative chatbot could be reviewed and compared in the same platform. This gave the operations team another way to examine differences after the transition and identify areas that needed improvement.
 
 ## Results
 
 | Area | Improvement |
 | --- | --- |
-| Operations | Approximately 50% reduction in operations staffing compared with the previous model |
+| Operations | The number of operational staff was reduced to half of the previous level |
+| Business adoption | Five business users use the shared platform |
 | Data management | Channel-specific data managed under shared standards |
 | Product and answer updates | Less repeated work and traceable change history |
-| Operational analysis | Similar queries and recurring inquiries reviewed with data |
+| Operational analysis and evaluation | Similar queries, recurring inquiries, and ML/generative chatbot responses reviewed together |
 
 ## Technology
 
-<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "MySQL", "Redis", "AWS EKS", "Kubernetes", "Docker", "ETL", "Embeddings", "PEFT", "Tabulator", "Plotly"]} />
+<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "MySQL", "Redis", "AWS EKS", "Kubernetes", "Docker", "ETL", "Embeddings", "PEFT", "Ragas", "Tabulator", "Plotly"]} />
 
 ## What I learned
 
