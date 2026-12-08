@@ -44,10 +44,6 @@ Every project not included in the professional-project list is grouped here, inc
 | [KB Future Finance AI Challenge](https://baeseungho.vercel.app/en/work/kb_ai_financial_competion) | Student competition project for an AI-assisted smart teller machine experience |
 | [SK AI Challenge](https://baeseungho.vercel.app/en/work/sk-ai-challenge) | Semi-supervised object detection for autonomous-driving camera images |
 
-## Project screenshots
-
-See [the project screenshot checklist](docs/PROJECT_SCREENSHOT_GUIDE.md) for the recommended genuine UI captures and repository paths. Screenshots will be added after capturing each running application with safe demo data.
-
 ## Technology
 
 - **Frontend:** Next.js 16, React 19, TypeScript, Once UI
@@ -118,7 +114,7 @@ Project pages are written as MDX files:
 - Korean: src/app/[locale]/work/projects/<slug>.mdx
 - English: src/app/[locale]/work/projects/en/<slug>.mdx
 
-Use the same filename in both locations so the locale switcher can find the translated page. Frontmatter supports title, publishedAt, summary, images, tag, and link. The Work page reads project entries from these files and sorts them by publication date.
+Use the same filename in both locations so the locale switcher can find the translated page. Frontmatter supports title, publishedAt, summary, images, tag, and link. The Work page reads project entries from these files, prioritising selected professional projects before personal projects.
 
 The MDX renderer supports reusable components such as Feedback, Table, AccordionGroup, TechStack, MetricRow, CalloutBox, and ImageGrid.
 
@@ -133,10 +129,6 @@ The MDX renderer supports reusable components such as Feedback, Table, Accordion
       utils/                 # RAG, GitHub, SEO, and helper logic
     kb/                      # Assistant reference documents
     scripts/                 # Maintenance and integration scripts
-
-## AI-assisted development
-
-I use AI tools as part of my development workflow, not as a substitute for engineering decisions. I define the problem, user flow, requirements, and acceptance criteria; use AI to explore implementation options, draft code, and investigate errors; then review, run, integrate, and revise the result myself. The side projects linked above reflect that process across web applications, automation, internal tools, and media workflows.
 
 ## Licence
 
