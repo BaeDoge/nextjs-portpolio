@@ -1,0 +1,87 @@
+---
+title: "[Coding Test] Detecting an Increasing Triplet Subsequence"
+publishedAt: "2026-12-08"
+summary: "An algorithm that checks for the existence of three numbers with increasing indices and values in an array in O(n) time."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given an integer array `nums`, return `true` if there exists an Increasing Triplet Subsequence of three numbers satisfying `i < j < k` and `nums[i] < nums[j] < nums[k]`, otherwise return `false`. The array length is at most $5 \times 10^5$, and element values fall within the 32-bit integer range. The problem's follow-up requires implementing a solution that satisfies $O(n)$ time complexity and $O(1)$ space complexity.
+
+## Approach
+
+Since this problem involves a subsequence of exactly length 3, a more efficient **Greedy approach** is possible compared to the general LIS (Longest Increasing Subsequence) algorithm. We iterate while maintaining two variables: `first` and `second`. `first` stores the smallest first number found so far, and `second` stores the smallest second number that is greater than `first`.
+
+When a new number `num` arrives, it falls into one of three cases:
+1. If `num` is less than or equal to `first`: update `first` to `num`. This secures a smaller starting point, relaxing the conditions for potential second and third numbers later.
+2. If `num` is greater than `first` but less than or equal to `second`: update `second` to `num`. With `first` fixed, securing a smaller second number increases the probability of finding a third number.
+3. If `num` is greater than `second`: the existence of a triplet satisfying `first < second < num` is confirmed, so return `true` immediately.
+
+This state transition maintains only the minimum necessary information without disrupting the subsequence order.
+
+## Solution
+
+Solve it in a single pass using two variables. Initialize both `first` and `second` to the maximum integer value.
+
+```python
+class Solution:
+    def increasingTriplet(self, nums: List[int]) -> bool:
+        first = float('inf')
+        second = float('inf')
+        
+        for num in nums:
+            if num <= first:
+                first = num
+            elif num <= second:
+                second = num
+            else:
+                return True
+                
+        return False
+```
+
+Time Complexity: $O(n)$ since we traverse the array only once.
+Space Complexity: $O(1)$ since only two variables are used.
+
+## Alternative Approaches
+
+A general LIS algorithm (using **binary search**) can be used. Store the smallest ending value of an increasing subsequence of length `k` found so far in a `tails` array. Use binary search to find the insertion position for new numbers and maintain the array. If the length of `tails` reaches 3 or more, return `true`.
+
+```python
+import bisect
+
+class Solution:
+    def increasingTriplet(self, nums: List[int]) -> bool:
+        tails = []
+        for num in nums:
+            idx = bisect.bisect_left(tails, num)
+            if idx == len(tails):
+                tails.append(num)
+                if len(tails) >= 3:
+                    return True
+            else:
+                tails[idx] = num
+        return False
+```
+
+Time Complexity: $O(n \log n)$ overall, as binary search ($O(\log k)$) is performed for each element.
+Space Complexity: $O(n)$ due to the `tails` array.
+
+This is a general approach for finding increasing subsequences of length `k` or greater, not just 3. Given the explicit constraint of length 3 in this problem, the Greedy approach maintaining only two state variables ($O(n)$) is more time-efficient than the binary search-based LIS ($O(n \log n)$).
+
+## Additional Notes
+
+The core of the `second` update logic is 'securing a smaller second number'.
+For example, when iterating through the input `[5, 1, 5, 5, 2, 5, 4]`:
+- Encountering `5`: `first=5`, `second=inf`
+- Encountering `1`: `first=1` (smaller starting point)
+- Encountering `5`: `second=5` (since `1 < 5`)
+- The next `5` is ignored as it equals `second`.
+- Encountering `2`: `second=2` (since `1 < 2`)
+
+The reason `second` correctly changes from 5 to 2 here is that, with `first=1` fixed, waiting for a second number of 2 is much easier to satisfy for a future third number (greater than 2) than waiting for a second number of 5. In other words, the Greedy strategy applies by minimizing `second` to lower the threshold for 'completing a triplet sequence'.
+
+## Sources
+
+- LeetCode: [LeetCode 334 - Increasing Triplet Subsequence](https://leetcode.com/problems/increasing-triplet-subsequence/)
