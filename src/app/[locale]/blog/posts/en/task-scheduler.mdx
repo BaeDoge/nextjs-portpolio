@@ -1,0 +1,73 @@
+---
+title: "[Coding Test] Task Scheduler Minimum Time Calculation"
+publishedAt: "2026-12-08"
+summary: "Find the minimum number of CPU intervals required to complete all tasks under a constraint that identical tasks must be separated by at least n intervals."
+tag: "Algorithm"
+---
+
+## Problem
+
+The given array `tasks` is a list of CPU tasks labeled with uppercase English letters. The integer `n` represents the minimum interval that must exist between any two tasks with the same label. In each interval, you can execute one task or wait (idle). You need to return the minimum number of intervals required to complete all tasks.
+
+For example, if `tasks = ["A","A","A","B","B","B"]` and `n = 2`, executing A requires 2 intervals, so it can be executed in an order like `A -> B -> idle -> A -> B -> idle -> A -> B`, requiring a total of 8 intervals.
+
+## Approach
+
+The most frequently occurring task is the main factor determining the total execution time. When the task with the highest frequency is `max_count`, you can structure blocks based on this task.
+
+1. Count the occurrences of each task.
+2. Set `max_count` to the frequency of the most frequent task.
+3. Count the number of task types that have the same frequency as `max_count` as `block_count`.
+4. The total length of blocks formed based on the most frequent task is `(max_count - 1) * (n + 1) + block_count`.
+5. However, if the total number of tasks is greater than this calculated value, tasks can be placed continuously without idle time, so return the larger of the two values.
+
+## Solution
+
+Calculate the occurrence count of each task using a hash map, then apply the formula based on the most frequent task's information to compute the minimum time.
+
+```python
+from collections import Counter
+
+class Solution:
+    def leastInterval(self, tasks: List[str], n: int) -> int:
+        # 각 태스크의 등장 횟수 카운팅
+        counts = Counter(tasks)
+        
+        # 가장 많이 등장한 횟수
+        max_count = max(counts.values())
+        
+        # 가장 많이 등장한 횟수와 동일한 횟수를 가지는 태스크의 수
+        block_count = sum(1 for count in counts.values() if count == max_count)
+        
+        # 가장 빈번한 태스크를 기준으로 계산한 최소 시간
+        # (최대 횟수 - 1)개의 완전한 블록 + 마지막 블록의 태스크 수
+        min_time_by_freq = (max_count - 1) * (n + 1) + block_count
+        
+        # 실제 태스크의 총 개수와의 비교
+        # 태스크가 너무 많으면 idle 없이 연속으로 실행되므로 총 개수가 최소 시간이 됨
+        return max(len(tasks), min_time_by_freq)
+```
+
+Time complexity: O(N). We iterate through the tasks array to count frequencies, and perform sorting or searching for at most 26 alphabets, which converges to constant time. Here, N is the length of `tasks`.
+Space complexity: O(1). Since there are at most 26 uppercase letters, the hash map size is constant.
+
+## Alternative Approaches
+
+A simulation approach using a Priority Queue and Deque is available.
+
+1. Count the frequency of each task and insert it into a Max Heap.
+2. In each interval, extract the task with the highest frequency from the heap, execute it, and store the executed task in a temporary queue until `n` intervals have passed.
+3. Once `n` intervals have passed, reinsert the tasks from the temporary queue into the heap.
+4. Repeat this process until all tasks are processed, incrementing the interval counter each time.
+
+This method directly simulates the **greedy strategy**. While it may be more complex to implement and slightly less efficient with a time complexity of O(N log K) (where K is the number of unique tasks) compared to the frequency-based formula calculation, it aids in intuitive understanding.
+
+## Additional Notes
+
+- If `n = 0`, there are no interval constraints, so all tasks can be executed continuously, and the minimum time equals the total number of tasks.
+- If there are many task types and `n` is small, idle time will not occur, and all tasks can be placed continuously. In this case, `len(tasks)` is the answer.
+- This problem is a classic example of the **greedy algorithm**, demonstrating that prioritizing the most urgent (most remaining) tasks guarantees an optimal solution.
+
+## Sources
+
+- LeetCode: [LeetCode 621 - Task Scheduler](https://leetcode.com/problems/task-scheduler/)
