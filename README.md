@@ -29,13 +29,19 @@ The Work page presents these projects first, in a deliberate order, before indep
 
 ## Selected personal projects
 
-Every project not included in the professional-project list is grouped here, including university and competition projects:
+Projects outside the professional-project list are presented as independent engineering work, research, and automation tools.
 
 | Project | Description |
 | --- | --- |
+| [Stay-at](https://github.com/BaeDoge/nextjs-hotel-platform) | Hotel curation platform combining cross-platform ratings and Korean-language review insights |
+| [Python Issue Crawler](https://github.com/BaeDoge/python-issue-crawler) | Research, validation, bilingual MDX generation, and publishing pipeline for technical articles |
+| [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Historical-source collection, date verification, and editorial card-news generation |
+| [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | Public technology-news collection and LLM-assisted PDF/XLSX reporting |
+| [Threads Carousel Studio](https://github.com/BaeDoge/python-image-generator) | Local GPU illustration generation and verification pipeline for six-card Threads carousels |
+| [Java 8 Offline Setup Kit](https://github.com/BaeDoge/java8-develop-env) | CMD-based Java 8 and Gradle toolchain preparation for restricted Windows environments |
 | [BAND NIGHT](https://github.com/BaeDoge/nextjs-band-concert-webpage) | Mobile-first concert invitation and audience participation platform |
 | [BUYMA Price Manager](https://github.com/BaeDoge/python-buyma-management) | Competitor price comparison and controlled price-update workflow |
-| [Baejoon](https://github.com/BaeDoge/nextjs-tech-blog) | Technical learning blog for algorithms, troubleshooting, papers, and open source |
+| [Baejoon](https://github.com/BaeDoge/nextjs-tech-blog) | Technical learning blog for algorithms, troubleshooting, papers, and open-source analysis |
 | [AI Illustration Studio](https://github.com/BaeDoge/python-image-generator) | Local AI image-generation workflow for character illustrations and multi-panel stories |
 | [Team Calendar](https://github.com/BaeDoge/python-share-calender) | Shared team calendar, to-do, and work-document platform |
 | [Knowledge Vault](https://github.com/BaeDoge/python-knowledge-store) | Searchable knowledge base using FastAPI and SQLite FTS5 |
@@ -43,6 +49,7 @@ Every project not included in the professional-project list is grouped here, inc
 | [Deep Learning Toothbrushing Analysis](https://baeseungho.vercel.app/en/work/embedded_software) | Embedded computer-vision project analysing brushing direction and missed areas |
 | [KB Future Finance AI Challenge](https://baeseungho.vercel.app/en/work/kb_ai_financial_competion) | Student competition project for an AI-assisted smart teller machine experience |
 | [SK AI Challenge](https://baeseungho.vercel.app/en/work/sk-ai-challenge) | Semi-supervised object detection for autonomous-driving camera images |
+
 
 ## Technology
 
