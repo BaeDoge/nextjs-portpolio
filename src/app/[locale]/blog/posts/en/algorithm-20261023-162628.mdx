@@ -1,0 +1,56 @@
+---
+title: "[Coding Test] Binary Search Implementation"
+publishedAt: "2026-12-03"
+summary: "Implement the binary search algorithm to find a specific value in a sorted array."
+tag: "Algorithm"
+---
+
+## Problem
+
+Given a sorted integer array `nums` and an integer `target`, write a function that returns the index if `target` exists in the array, and `-1` if it does not. The algorithm must have a time complexity of $O(\log n)$. The array length is between 1 and 10,000 inclusive, and the array elements and `target` are integers exceeding -10,000 and less than 10,000. All elements in the array are unique and sorted in ascending order.
+
+## Approach
+
+Binary search is an algorithm that efficiently searches a sorted data structure. After initializing two pointers `left` and `right` representing the search range, calculate the midpoint `mid` and compare it with `target`. If `target` is greater than `mid`, narrow the search to the right section; if smaller, narrow to the left section. Repeat this process until `left` is less than or equal to `right`. If `target` is found, return its index; if not found by the time the loop ends, return `-1`.
+
+## Solution
+
+```python
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums) - 1
+        
+        while left <= right:
+            mid = (left + right) // 2
+            
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+                
+        return -1
+```
+
+Time complexity: $O(\log n)$
+Space complexity: $O(1)$
+
+## Alternative Approaches
+
+1. **Recursive binary search**: This can be implemented by calling the function recursively. The logic is the same as the iterative version, but recursive calls allocate memory on the call stack.
+   - Time complexity: $O(\log n)$
+   - Space complexity: $O(\log n)$ (recursive call stack)
+2. **Using a binary search module function**: You can use standard libraries such as Python's `bisect` module or Java's `Arrays.binarySearch()`. These implement binary search internally, so the time complexity is the same, but they can reduce coding time.
+   - Time complexity: $O(\log n)$
+   - Space complexity: $O(1)$
+
+## Additional Notes
+
+- Binary search can only be applied when the array is **sorted**. It cannot be used on an unsorted array; in that case, linear search ($O(n)$) or sorting followed by search ($O(n \log n)$) is required.
+- When calculating the midpoint, `mid = (left + right) // 2` can cause overflow if `left` and `right` are very large. For safety, it is recommended to calculate `mid = left + (right - left) // 2`.
+- Although the array length in the problem constraints is relatively small at 10,000, the $O(\log n)$ algorithm guarantees efficient performance compared to linear search when the data scale becomes very large.
+
+## Sources
+
+- LeetCode: [LeetCode 704 - Binary Search](https://leetcode.com/problems/binary-search/)
