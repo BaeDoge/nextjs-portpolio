@@ -1,0 +1,67 @@
+---
+title: "[Coding Test] Lemonade Change Problem"
+publishedAt: "2026-12-08"
+summary: "This problem asks whether you can provide exact change to customers buying lemonade with $5, $10, or $20 bills."
+tag: "Algorithm"
+---
+
+## Problem
+
+A cup of lemonade costs $5. Customers line up to buy one at a time, paying with either a $5, $10, or $20 bill. You start with no change and must give exact change to every customer. Given an array of payment amounts, return `true` if you can provide change to all customers, otherwise return `false`.
+
+## Approach
+
+This problem can be solved using a **greedy algorithm**. When receiving a $20 bill, you need to return $15 in change, which can be given as one $10 bill and one $5 bill, or three $5 bills. Since $10 bills can only be used as change when receiving a $20 bill, they are less flexible than $5 bills. Therefore, if you have a $10 bill, you should always use it first; otherwise, use three $5 bills. This strategy conserves $5 bills, allowing you to handle various future change scenarios more flexibly.
+
+## Solution
+
+Manage counters for the number of $5, $10, and $20 bills.
+1. If a $5 bill comes in, increment its counter.
+2. If a $10 bill comes in, check if there is a $5 bill for change. If yes, decrement the $5 counter and increment the $10 counter. Otherwise, return failure.
+3. If a $20 bill comes in, you must make $15 in change. First, use one $10 bill and one $5 bill if available. If not enough $10 bills, use three $5 bills. If you cannot provide change, return failure.
+
+```python
+class Solution:
+    def lemonadeChange(self, bills: list[int]) -> bool:
+        five_dollar = 0
+        ten_dollar = 0
+        
+        for bill in bills:
+            if bill == 5:
+                five_dollar += 1
+            elif bill == 10:
+                if five_dollar == 0:
+                    return False
+                five_dollar -= 1
+                ten_dollar += 1
+            else:  # bill == 20
+                # 20달러 거스름돈은 15달러
+                # 10달러 지폐가 있으면 10 + 5로 거스름돈
+                if ten_dollar > 0 and five_dollar > 0:
+                    ten_dollar -= 1
+                    five_dollar -= 1
+                # 10달러 지폐가 없으면 5달러 3장으로 거스름돈
+                elif five_dollar >= 3:
+                    five_dollar -= 3
+                else:
+                    return False
+                    
+        return True
+```
+
+Time complexity: $O(N)$ (since we iterate through the bills array once)
+Space complexity: $O(1)$ (since we only use a fixed number of variables)
+
+## Alternative Approaches
+
+Since the greedy approach guarantees an optimal solution, applying other algorithmic paradigms (e.g., dynamic programming, brute force) is difficult or unnecessary. Dynamic programming would complicate the state space due to bill combinations, and because the next state is determined solely by the current bill combination, greedy is the most concise and efficient method. Thus, there are no practical alternative solutions for this problem besides the greedy algorithm.
+
+## Additional Notes
+
+- The $20 bill itself is never used for change, so there is no need to separately count the number of $20 bills.
+- Since $10 bills can only be used as change when receiving a $20 bill, they have less **flexibility** than $5 bills. Therefore, prioritizing $10 bills aligns with the strategy of conserving $5 bills.
+- The input array length is at most $10^5$, making the greedy algorithm with $O(N)$ time complexity appropriate.
+
+## Sources
+
+- LeetCode: [LeetCode 860 - Lemonade Change](https://leetcode.com/problems/lemonade-change/)
